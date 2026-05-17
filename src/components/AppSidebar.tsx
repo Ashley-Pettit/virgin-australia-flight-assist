@@ -38,7 +38,7 @@ export function AppSidebar() {
         <img src={logo} alt="" width={36} height={36} className="rounded-md bg-white p-1" />
         <div className="leading-tight">
           <p className="text-[11px] uppercase tracking-[0.22em] font-semibold text-primary">virgin australia</p>
-          <p className="text-sm font-semibold">Guest Disruption Assistant</p>
+          <p className="text-sm font-semibold">Here to help</p>
         </div>
       </div>
 
@@ -46,16 +46,16 @@ export function AppSidebar() {
         onClick={handleNew}
         className="mx-3 mt-3 flex items-center justify-center gap-2 rounded-lg bg-sidebar-primary px-3 py-2.5 text-sm font-medium text-sidebar-primary-foreground transition-colors hover:opacity-90"
       >
-        <Plus className="h-4 w-4" /> New disruption case
+        <Plus className="h-4 w-4" /> Start a new chat
       </button>
 
       <div className="mt-5 px-5 text-[11px] uppercase tracking-[0.16em] text-sidebar-foreground/50">
-        Active cases
+        Your conversations
       </div>
       <nav className="mt-2 flex-1 overflow-y-auto px-2 pb-4">
         {threads.length === 0 && (
           <p className="px-3 py-6 text-xs text-sidebar-foreground/50">
-            No cases yet. Start a new disruption case to begin.
+            No conversations yet. Start a new chat if you've been affected by a disruption.
           </p>
         )}
         <ul className="space-y-0.5">
