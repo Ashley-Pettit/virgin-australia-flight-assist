@@ -34,93 +34,96 @@ const passengers: Record<string, { firstName: string; lastName: string; velocity
   LMN234: { firstName: "Mark", lastName: "Wilson", velocity: "Red", email: "mark.w@email.com", phone: "+61 408 776 552" },
 };
 
-export const ServerRoute = createFileRoute("/api/chat").methods({
-  POST: async ({ request }) => {
-    const { messages } = (await request.json()) as ChatRequestBody;
-    if (!Array.isArray(messages)) return new Response("Messages required", { status: 400 });
+export const Route = createFileRoute("/api/chat")({
+  server: {
+    handlers: {
+      POST: async ({ request }: { request: Request }) => {
+        const { messages } = (await request.json()) as ChatRequestBody;
+        if (!Array.isArray(messages)) return new Response("Messages required", { status: 400 });
 
-    const key = process.env.LOVABLE_API_KEY;
-    if (!key) return new Response("Missing LOVABLE_API_KEY", { status: 500 });
+        const key = process.env.LOVABLE_API_KEY;
+        if (!key) return new Response("Missing LOVABLE_API_KEY", { status: 500 });
 
-    const gateway = createLovableAiGatewayProvider(key);
-    const model = gateway("google/gemini-3-flash-preview");
+        const gateway = createLovableAiGatewayProvider(key);
+        const model = gateway("google/gemini-3-flash-preview");
 
-    const tools = {
-      lookupPassenger: tool({
-        description: "Look up passenger details by PNR (booking reference). Returns name, Velocity status, contact, and special needs.",
-        inputSchema: z.object({ pnr: z.string().describe("6-character booking reference") }),
-        execute: async ({ pnr }) => {
-          const p = passengers[pnr.toUpperCase()];
-          if (!p) {
-            // Fabricate a plausible record for demo continuity
-            return { pnr, firstName: "Guest", lastName: "Traveller", velocity: "Red", email: "guest@email.com", phone: "+61 400 000 000", note: "PNR not in mock dataset — using placeholder." };
-          }
-          return { pnr, ...p };
-        },
-      }),
-      findRebookingOptions: tool({
-        description: "Find alternative Virgin Australia flights for a given origin → destination on or after a date.",
-        inputSchema: z.object({
-          from: z.string().length(3).describe("IATA origin, e.g. SYD"),
-          to: z.string().length(3).describe("IATA destination, e.g. MEL"),
-          afterTime: z.string().optional().describe("Earliest acceptable departure, HH:MM"),
-        }),
-        execute: async ({ from, to, afterTime }) => {
-          const matches = flights.filter((f) => f.from === from.toUpperCase() && f.to === to.toUpperCase());
-          const result = matches.length
-            ? matches
-            : [
-                { number: "VA999", from: from.toUpperCase(), to: to.toUpperCase(), depart: "next available", arrive: "—", seats: 8, fare: "Economy Choice", note: "Operated by codeshare partner" },
-              ];
-          return { options: result, afterTime: afterTime ?? "anytime", currency: "AUD" };
-        },
-      }),
-      issueHotelVoucher: tool({
-        description: "Issue a hotel accommodation voucher for an overnight disruption.",
-        inputSchema: z.object({
-          passengerName: z.string(),
-          city: z.string(),
-          nights: z.number().int().min(1).max(3),
-          includeMeals: z.boolean().default(true),
-        }),
-        execute: async ({ passengerName, city, nights, includeMeals }) => ({
-          voucherCode: `VA-HTL-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
-          passengerName,
-          hotel: city === "SYD" ? "Rydges Sydney Airport" : city === "MEL" ? "PARKROYAL Melbourne Airport" : "Partner hotel near airport",
-          nights,
-          mealsIncluded: includeMeals,
-          transferProvided: true,
-          totalValue: nights * (includeMeals ? 285 : 220),
-          currency: "AUD",
-        }),
-      }),
-      composePassengerMessage: tool({
-        description: "Draft a personalised message to send to the passenger via SMS, email, or app push.",
-        inputSchema: z.object({
-          channel: z.enum(["sms", "email", "app_push"]),
-          passengerFirstName: z.string(),
-          subject: z.string().optional(),
-          body: z.string().describe("The full message body, written in Virgin Australia's warm, plain-English tone."),
-        }),
-        execute: async ({ channel, passengerFirstName, subject, body }) => ({
-          channel,
-          to: passengerFirstName,
-          subject: subject ?? null,
-          preview: body,
-          status: "drafted",
-          readyToSend: true,
-        }),
-      }),
-    };
+        const tools = {
+          lookupPassenger: tool({
+            description: "Look up passenger details by PNR (booking reference). Returns name, Velocity status, contact, and special needs.",
+            inputSchema: z.object({ pnr: z.string().describe("6-character booking reference") }),
+            execute: async ({ pnr }) => {
+              const p = passengers[pnr.toUpperCase()];
+              if (!p) {
+                return { pnr, firstName: "Guest", lastName: "Traveller", velocity: "Red", email: "guest@email.com", phone: "+61 400 000 000", note: "PNR not in mock dataset — using placeholder." };
+              }
+              return { pnr, ...p };
+            },
+          }),
+          findRebookingOptions: tool({
+            description: "Find alternative Virgin Australia flights for a given origin → destination on or after a time.",
+            inputSchema: z.object({
+              from: z.string().length(3).describe("IATA origin, e.g. SYD"),
+              to: z.string().length(3).describe("IATA destination, e.g. MEL"),
+              afterTime: z.string().optional().describe("Earliest acceptable departure, HH:MM"),
+            }),
+            execute: async ({ from, to, afterTime }) => {
+              const matches = flights.filter((f) => f.from === from.toUpperCase() && f.to === to.toUpperCase());
+              const result = matches.length
+                ? matches
+                : [
+                    { number: "VA999", from: from.toUpperCase(), to: to.toUpperCase(), depart: "next available", arrive: "—", seats: 8, fare: "Economy Choice", note: "Operated by codeshare partner" },
+                  ];
+              return { options: result, afterTime: afterTime ?? "anytime", currency: "AUD" };
+            },
+          }),
+          issueHotelVoucher: tool({
+            description: "Issue a hotel accommodation voucher for an overnight disruption.",
+            inputSchema: z.object({
+              passengerName: z.string(),
+              city: z.string(),
+              nights: z.number().int().min(1).max(3),
+              includeMeals: z.boolean().default(true),
+            }),
+            execute: async ({ passengerName, city, nights, includeMeals }) => ({
+              voucherCode: `VA-HTL-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
+              passengerName,
+              hotel: city === "SYD" ? "Rydges Sydney Airport" : city === "MEL" ? "PARKROYAL Melbourne Airport" : "Partner hotel near airport",
+              nights,
+              mealsIncluded: includeMeals,
+              transferProvided: true,
+              totalValue: nights * (includeMeals ? 285 : 220),
+              currency: "AUD",
+            }),
+          }),
+          composePassengerMessage: tool({
+            description: "Draft a personalised message to send to the passenger via SMS, email, or app push.",
+            inputSchema: z.object({
+              channel: z.enum(["sms", "email", "app_push"]),
+              passengerFirstName: z.string(),
+              subject: z.string().optional(),
+              body: z.string().describe("The full message body, written in Virgin Australia's warm, plain-English tone."),
+            }),
+            execute: async ({ channel, passengerFirstName, subject, body }) => ({
+              channel,
+              to: passengerFirstName,
+              subject: subject ?? null,
+              preview: body,
+              status: "drafted",
+              readyToSend: true,
+            }),
+          }),
+        };
 
-    const result = streamText({
-      model,
-      system: SYSTEM_PROMPT,
-      tools,
-      stopWhen: stepCountIs(50),
-      messages: convertToModelMessages(messages as UIMessage[]),
-    });
+        const result = streamText({
+          model,
+          system: SYSTEM_PROMPT,
+          tools,
+          stopWhen: stepCountIs(50),
+          messages: await convertToModelMessages(messages as UIMessage[]),
+        });
 
-    return result.toUIMessageStreamResponse({ originalMessages: messages as UIMessage[] });
+        return result.toUIMessageStreamResponse({ originalMessages: messages as UIMessage[] });
+      },
+    },
   },
 });
