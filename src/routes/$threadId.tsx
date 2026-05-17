@@ -232,7 +232,7 @@ function RenderMessage({ message }: { message: UIMessage }) {
 
 function RenderTool({ part }: { part: ToolUIPart }) {
   const meta = TOOL_META[part.type] ?? { icon: Sparkles, label: part.type.replace("tool-", "") };
-  const Icon = meta.icon;
+  void meta.icon;
   const output = "output" in part ? (part as { output?: unknown }).output : undefined;
   const input = "input" in part ? (part as { input?: unknown }).input : undefined;
 
