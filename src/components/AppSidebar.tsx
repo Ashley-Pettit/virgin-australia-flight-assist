@@ -37,8 +37,8 @@ export function AppSidebar() {
       <div className="flex items-center gap-3 px-5 py-5 border-b border-sidebar-border">
         <img src={logo} alt="" width={36} height={36} className="rounded-md bg-white p-1" />
         <div className="leading-tight">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-sidebar-foreground/60">Virgin Australia</p>
-          <p className="text-sm font-semibold">Disruption Assistant</p>
+          <p className="text-[11px] uppercase tracking-[0.22em] font-semibold text-primary">virgin australia</p>
+          <p className="text-sm font-semibold">Guest Disruption Assistant</p>
         </div>
       </div>
 
