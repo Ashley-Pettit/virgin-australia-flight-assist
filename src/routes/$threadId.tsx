@@ -241,18 +241,13 @@ function RenderTool({ part }: { part: ToolUIPart }) {
       <ToolHeader
         type={part.type as ToolUIPart["type"]}
         state={part.state}
-        title={
-          <div className="flex items-center gap-2">
-            <Icon className="h-3.5 w-3.5 text-primary" />
-            <span className="text-sm">{meta.label}</span>
-          </div>
-        }
+        title={meta.label}
       />
       <ToolContent>
-        {input !== undefined && <ToolInput input={input} />}
-        {output !== undefined && (
+        {input !== undefined ? <ToolInput input={input} /> : null}
+        {output !== undefined ? (
           <ToolOutput output={<PrettyOutput type={part.type} output={output} />} errorText={undefined} />
-        )}
+        ) : null}
       </ToolContent>
     </Tool>
   );
