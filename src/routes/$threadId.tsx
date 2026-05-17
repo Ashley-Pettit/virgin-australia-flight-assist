@@ -67,6 +67,7 @@ const TOOL_META: Record<string, { icon: typeof Plane; label: string }> = {
 
 function ThreadPage() {
   const { threadId } = Route.useParams();
+  const { q } = Route.useSearch();
   const [initial, setInitial] = useState<UIMessage[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
@@ -76,11 +77,11 @@ function ThreadPage() {
     setHydrated(true);
   }, [threadId]);
 
-  if (!hydrated) return <div className="flex h-full items-center justify-center text-sm text-muted-foreground">Loading case…</div>;
-  return <ChatSurface key={threadId} threadId={threadId} initialMessages={initial} />;
+  if (!hydrated) return <div className="flex h-full items-center justify-center text-sm text-muted-foreground">Loading…</div>;
+  return <ChatSurface key={threadId} threadId={threadId} initialMessages={initial} seed={q} />;
 }
 
-function ChatSurface({ threadId, initialMessages }: { threadId: string; initialMessages: UIMessage[] }) {
+function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; initialMessages: UIMessage[]; seed?: string }) {
   const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat" }), []);
   const { messages, sendMessage, status, error } = useChat({
     id: threadId,
