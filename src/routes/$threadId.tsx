@@ -1,0 +1,316 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport, type UIMessage } from "ai";
+import { useEffect, useMemo, useRef, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import {
+  Plane,
+  BedDouble,
+  MessageSquare,
+  UserSearch,
+  AlertTriangle,
+  Sparkles,
+} from "lucide-react";
+import {
+  Conversation,
+  ConversationContent,
+  ConversationEmptyState,
+  ConversationScrollButton,
+} from "@/components/ai-elements/conversation";
+import { Message, MessageContent } from "@/components/ai-elements/message";
+import {
+  PromptInput,
+  PromptInputTextarea,
+  PromptInputFooter,
+  PromptInputSubmit,
+  type PromptInputMessage,
+} from "@/components/ai-elements/prompt-input";
+import { Shimmer } from "@/components/ai-elements/shimmer";
+import { Tool, ToolHeader, ToolContent, ToolInput, ToolOutput } from "@/components/ai-elements/tool";
+import type { ToolUIPart } from "ai";
+import {
+  loadThread,
+  upsertThread,
+  deriveTitle,
+  notifyThreadsChanged,
+} from "@/lib/threads";
+
+export const Route = createFileRoute("/$threadId")({
+  component: ThreadPage,
+});
+
+const QUICK_STARTS = [
+  {
+    icon: Plane,
+    title: "VA838 SYD→MEL cancelled",
+    prompt:
+      "Flight VA838 from SYD to MEL at 06:00 has been cancelled due to a tech issue. Passenger Sarah Chen (PNR ABC123) needs urgent help — she has an infant with her.",
+  },
+  {
+    icon: BedDouble,
+    title: "Overnight delay PER→MEL",
+    prompt:
+      "VA512 PER→MEL is delayed until tomorrow morning. James O'Connor (PNR XYZ789) is stranded in Perth and needs rebooking plus accommodation.",
+  },
+  {
+    icon: MessageSquare,
+    title: "Bulk comms after weather event",
+    prompt:
+      "BNE→SYD route disrupted by storms. Help me rebook Priya Patel (PNR QRS456, wheelchair assistance) and draft a reassuring message.",
+  },
+];
+
+const TOOL_META: Record<string, { icon: typeof Plane; label: string }> = {
+  "tool-lookupPassenger": { icon: UserSearch, label: "Looking up passenger" },
+  "tool-findRebookingOptions": { icon: Plane, label: "Searching rebooking options" },
+  "tool-issueHotelVoucher": { icon: BedDouble, label: "Issuing hotel voucher" },
+  "tool-composePassengerMessage": { icon: MessageSquare, label: "Drafting passenger message" },
+};
+
+function ThreadPage() {
+  const { threadId } = Route.useParams();
+  const [initial, setInitial] = useState<UIMessage[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    const existing = loadThread(threadId);
+    setInitial(existing?.messages ?? []);
+    setHydrated(true);
+  }, [threadId]);
+
+  if (!hydrated) return <div className="flex h-full items-center justify-center text-sm text-muted-foreground">Loading case…</div>;
+  return <ChatSurface key={threadId} threadId={threadId} initialMessages={initial} />;
+}
+
+function ChatSurface({ threadId, initialMessages }: { threadId: string; initialMessages: UIMessage[] }) {
+  const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat" }), []);
+  const { messages, sendMessage, status, error } = useChat({
+    id: threadId,
+    messages: initialMessages,
+    transport,
+  });
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  // Persist to localStorage
+  useEffect(() => {
+    if (messages.length === 0) return;
+    upsertThread({
+      id: threadId,
+      title: deriveTitle(messages),
+      updatedAt: Date.now(),
+      messages,
+    });
+    notifyThreadsChanged();
+  }, [messages, threadId]);
+
+  // Keep textarea focused
+  useEffect(() => {
+    textareaRef.current?.focus();
+  }, [threadId, status]);
+
+  const isLoading = status === "submitted" || status === "streaming";
+  const isEmpty = messages.length === 0;
+
+  const handleSubmit = (msg: PromptInputMessage) => {
+    const text = msg.text?.trim();
+    if (!text) return;
+    sendMessage({ text });
+  };
+
+  const handleQuickStart = (prompt: string) => {
+    sendMessage({ text: prompt });
+  };
+
+  return (
+    <div className="flex h-full flex-col">
+      <header className="flex items-center justify-between border-b border-border bg-card/40 px-6 py-3 backdrop-blur">
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Case</p>
+          <p className="text-sm font-medium text-foreground">{threadId}</p>
+        </div>
+        <div className="flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+          Disruption Assistant · Gemini
+        </div>
+      </header>
+
+      <Conversation className="flex-1">
+        <ConversationContent className="mx-auto max-w-3xl px-6 py-8">
+          {isEmpty ? (
+            <ConversationEmptyState
+              icon={<Sparkles className="h-8 w-8 text-primary" />}
+              title="What disruption are we resolving?"
+              description="Describe the flight, the passenger (or PNR), and I'll handle rebooking, accommodation, and comms."
+            >
+              <div className="mt-6 grid w-full gap-2 sm:grid-cols-3">
+                {QUICK_STARTS.map((q) => (
+                  <button
+                    key={q.title}
+                    onClick={() => handleQuickStart(q.prompt)}
+                    className="group rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-primary/40 hover:bg-accent/30"
+                  >
+                    <q.icon className="h-4 w-4 text-primary" />
+                    <p className="mt-2 text-sm font-medium text-foreground">{q.title}</p>
+                    <p className="mt-1 text-xs text-muted-foreground line-clamp-2">{q.prompt}</p>
+                  </button>
+                ))}
+              </div>
+            </ConversationEmptyState>
+          ) : (
+            <div className="space-y-6">
+              {messages.map((message) => (
+                <RenderMessage key={message.id} message={message} />
+              ))}
+              {status === "submitted" && (
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Shimmer>Thinking through the disruption…</Shimmer>
+                </div>
+              )}
+              {error && (
+                <div className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
+                  <AlertTriangle className="mt-0.5 h-4 w-4" />
+                  <span>{error.message || "Something went wrong contacting the assistant."}</span>
+                </div>
+              )}
+            </div>
+          )}
+        </ConversationContent>
+        <ConversationScrollButton />
+      </Conversation>
+
+      <div className="border-t border-border bg-card/40 px-6 py-4 backdrop-blur">
+        <div className="mx-auto max-w-3xl">
+          <PromptInput onSubmit={handleSubmit}>
+            <PromptInputTextarea
+              ref={textareaRef}
+              placeholder="Describe the disruption, paste a PNR, or ask for next steps…"
+              autoFocus
+            />
+            <PromptInputFooter className="justify-end">
+              <PromptInputSubmit status={status} disabled={isLoading} />
+            </PromptInputFooter>
+          </PromptInput>
+          <p className="mt-2 px-1 text-[11px] text-muted-foreground">
+            The assistant proactively rebooks, issues vouchers and drafts comms. Always review before sending.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function RenderMessage({ message }: { message: UIMessage }) {
+  if (message.role === "user") {
+    const text = message.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
+    return (
+      <Message from="user">
+        <MessageContent className="bg-primary text-primary-foreground">
+          <div className="whitespace-pre-wrap text-sm leading-relaxed">{text}</div>
+        </MessageContent>
+      </Message>
+    );
+  }
+
+  return (
+    <div className="space-y-3">
+      {message.parts.map((part, i) => {
+        if (part.type === "text") {
+          return (
+            <div key={i} className="prose prose-sm max-w-none text-foreground prose-headings:text-foreground prose-strong:text-foreground prose-p:my-2 prose-li:my-0">
+              <ReactMarkdown>{part.text}</ReactMarkdown>
+            </div>
+          );
+        }
+        if (part.type?.startsWith("tool-")) {
+          return <RenderTool key={i} part={part as ToolUIPart} />;
+        }
+        return null;
+      })}
+    </div>
+  );
+}
+
+function RenderTool({ part }: { part: ToolUIPart }) {
+  const meta = TOOL_META[part.type] ?? { icon: Sparkles, label: part.type.replace("tool-", "") };
+  void meta.icon;
+  const output = "output" in part ? (part as { output?: unknown }).output : undefined;
+  const input = "input" in part ? (part as { input?: unknown }).input : undefined;
+
+  return (
+    <Tool defaultOpen={false}>
+      <ToolHeader
+        type={part.type as ToolUIPart["type"]}
+        state={part.state}
+        title={meta.label}
+      />
+      <ToolContent>
+        {input !== undefined ? <ToolInput input={input} /> : null}
+        {output !== undefined ? (
+          <ToolOutput output={<PrettyOutput type={part.type} output={output} />} errorText={undefined} />
+        ) : null}
+      </ToolContent>
+    </Tool>
+  );
+}
+
+function PrettyOutput({ type, output }: { type: string; output: unknown }) {
+  if (typeof output !== "object" || output === null) {
+    return <pre className="overflow-auto text-xs">{String(output)}</pre>;
+  }
+  const data = output as Record<string, unknown>;
+
+  if (type === "tool-findRebookingOptions" && Array.isArray(data.options)) {
+    return (
+      <div className="space-y-2">
+        {(data.options as Array<Record<string, unknown>>).map((o, i) => (
+          <div key={i} className="rounded-md border border-border bg-background p-3 text-xs">
+            <div className="flex items-center justify-between">
+              <span className="font-semibold text-foreground">{String(o.number)}</span>
+              <span className="text-muted-foreground">{String(o.fare)}</span>
+            </div>
+            <div className="mt-1 text-muted-foreground">
+              {String(o.from)} {String(o.depart)} → {String(o.to)} {String(o.arrive)} · {String(o.seats)} seats
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (type === "tool-issueHotelVoucher") {
+    return (
+      <div className="rounded-md border border-border bg-background p-3 text-xs">
+        <div className="font-semibold text-foreground">{String(data.hotel)}</div>
+        <div className="mt-1 text-muted-foreground">
+          Voucher <span className="font-mono">{String(data.voucherCode)}</span> · {String(data.nights)} night(s) · AUD {String(data.totalValue)}
+        </div>
+        {data.mealsIncluded ? <div className="mt-0.5 text-muted-foreground">Meals & airport transfer included</div> : null}
+      </div>
+    );
+  }
+
+  if (type === "tool-composePassengerMessage") {
+    return (
+      <div className="rounded-md border border-border bg-background p-3 text-xs">
+        <div className="mb-1 flex items-center gap-2 text-muted-foreground">
+          <MessageSquare className="h-3 w-3" />
+          <span className="uppercase tracking-wider">{String(data.channel)}</span>
+          {data.subject ? <span>· {String(data.subject)}</span> : null}
+        </div>
+        <div className="whitespace-pre-wrap text-foreground">{String(data.preview)}</div>
+      </div>
+    );
+  }
+
+  if (type === "tool-lookupPassenger") {
+    return (
+      <div className="rounded-md border border-border bg-background p-3 text-xs space-y-0.5">
+        <div className="font-semibold text-foreground">{String(data.firstName)} {String(data.lastName)}</div>
+        <div className="text-muted-foreground">Velocity {String(data.velocity)} · {String(data.email)} · {String(data.phone)}</div>
+        {data.specialNeeds ? <div className="text-primary">⚑ {String(data.specialNeeds)}</div> : null}
+      </div>
+    );
+  }
+
+  return <pre className="overflow-auto text-xs">{JSON.stringify(output, null, 2)}</pre>;
+}
