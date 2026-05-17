@@ -44,19 +44,19 @@ const QUICK_STARTS = [
     icon: Plane,
     title: "VA838 SYD→MEL cancelled",
     prompt:
-      "Flight VA838 from SYD to MEL at 06:00 has been cancelled due to a tech issue. Passenger Sarah Chen (PNR ABC123) needs urgent help — she has an infant with her.",
+      "VA838 Sydney to Melbourne (06:00 departure) has been cancelled due to an unscheduled engineering hold. Guest Sarah Chen (PNR ABC123, Velocity Gold) is travelling with an infant and needs to be in Melbourne for a 1pm meeting.",
   },
   {
     icon: BedDouble,
     title: "Overnight delay PER→MEL",
     prompt:
-      "VA512 PER→MEL is delayed until tomorrow morning. James O'Connor (PNR XYZ789) is stranded in Perth and needs rebooking plus accommodation.",
+      "VA512 Perth to Melbourne red-eye is delayed until tomorrow morning due to a crew duty issue. James O'Connor (PNR XYZ789, Velocity Platinum) is at Perth Airport and needs a hotel plus the earliest rebooking.",
   },
   {
     icon: MessageSquare,
-    title: "Bulk comms after weather event",
+    title: "Brisbane storms — bulk recovery",
     prompt:
-      "BNE→SYD route disrupted by storms. Help me rebook Priya Patel (PNR QRS456, wheelchair assistance) and draft a reassuring message.",
+      "Severe storms in Brisbane have cancelled the BNE→SYD afternoon bank. Help me rebook Priya Patel (PNR QRS456, Velocity Silver, wheelchair assistance) and draft a reassuring message.",
   },
 ];
 
@@ -130,7 +130,7 @@ function ChatSurface({ threadId, initialMessages }: { threadId: string; initialM
         </div>
         <div className="flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground">
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          Disruption Assistant · Gemini
+          Guest Recovery · Velocity-aware
         </div>
       </header>
 

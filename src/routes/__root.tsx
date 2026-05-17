@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { AppSidebar } from "@/components/AppSidebar";
+import { DemoBanner } from "@/components/DemoBanner";
 
 import appCss from "../styles.css?url";
 
@@ -106,11 +107,14 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex h-screen w-full overflow-hidden bg-background">
-        <AppSidebar />
-        <main className="flex-1 overflow-hidden">
-          <Outlet />
-        </main>
+      <div className="flex h-screen w-full flex-col overflow-hidden bg-background">
+        <DemoBanner />
+        <div className="flex flex-1 overflow-hidden">
+          <AppSidebar />
+          <main className="flex-1 overflow-hidden">
+            <Outlet />
+          </main>
+        </div>
       </div>
     </QueryClientProvider>
   );
