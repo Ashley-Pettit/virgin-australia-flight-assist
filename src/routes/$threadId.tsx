@@ -37,26 +37,24 @@ import {
 
 export const Route = createFileRoute("/$threadId")({
   component: ThreadPage,
+  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s.q === "string" ? s.q : undefined }),
 });
 
 const QUICK_STARTS = [
   {
     icon: Plane,
-    title: "VA838 SYD→MEL cancelled",
-    prompt:
-      "VA838 Sydney to Melbourne (06:00 departure) has been cancelled due to an unscheduled engineering hold. Guest Sarah Chen (PNR ABC123, Velocity Gold) is travelling with an infant and needs to be in Melbourne for a 1pm meeting.",
+    title: "My flight was cancelled",
+    prompt: "My Virgin Australia flight has just been cancelled. My booking reference is ABC123. Can you help me find the next available flight?",
   },
   {
     icon: BedDouble,
-    title: "Overnight delay PER→MEL",
-    prompt:
-      "VA512 Perth to Melbourne red-eye is delayed until tomorrow morning due to a crew duty issue. James O'Connor (PNR XYZ789, Velocity Platinum) is at Perth Airport and needs a hotel plus the earliest rebooking.",
+    title: "I'm stuck overnight",
+    prompt: "I've been told there's nothing else tonight and I need somewhere to stay. My booking reference is XYZ789.",
   },
   {
     icon: MessageSquare,
-    title: "Brisbane storms — bulk recovery",
-    prompt:
-      "Severe storms in Brisbane have cancelled the BNE→SYD afternoon bank. Help me rebook Priya Patel (PNR QRS456, Velocity Silver, wheelchair assistance) and draft a reassuring message.",
+    title: "I might miss my connection",
+    prompt: "My inbound flight is running late and I'm worried I'll miss my connecting flight. My booking reference is QRS456. What are my options?",
   },
 ];
 
