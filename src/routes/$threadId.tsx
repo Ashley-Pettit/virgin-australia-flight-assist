@@ -59,10 +59,10 @@ const QUICK_STARTS = [
 ];
 
 const TOOL_META: Record<string, { icon: typeof Plane; label: string }> = {
-  "tool-lookupPassenger": { icon: UserSearch, label: "Looking up passenger" },
-  "tool-findRebookingOptions": { icon: Plane, label: "Searching rebooking options" },
-  "tool-issueHotelVoucher": { icon: BedDouble, label: "Issuing hotel voucher" },
-  "tool-composePassengerMessage": { icon: MessageSquare, label: "Drafting passenger message" },
+  "tool-lookupPassenger": { icon: UserSearch, label: "Looking up your booking" },
+  "tool-findRebookingOptions": { icon: Plane, label: "Finding alternative flights" },
+  "tool-issueHotelVoucher": { icon: BedDouble, label: "Arranging accommodation" },
+  "tool-composePassengerMessage": { icon: MessageSquare, label: "Confirming the plan" },
 };
 
 function ThreadPage() {
