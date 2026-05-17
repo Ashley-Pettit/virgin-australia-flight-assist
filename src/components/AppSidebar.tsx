@@ -1,0 +1,104 @@
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Plus, Trash2, AlertTriangle } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { loadThreads, deleteThread, newThreadId, THREADS_EVENT, notifyThreadsChanged, type Thread } from "@/lib/threads";
+import logo from "@/assets/logo.png";
+
+export function AppSidebar() {
+  const [threads, setThreads] = useState<Thread[]>([]);
+  const navigate = useNavigate();
+  const currentPath = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    const refresh = () => setThreads(loadThreads());
+    refresh();
+    window.addEventListener(THREADS_EVENT, refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener(THREADS_EVENT, refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
+
+  const handleNew = () => {
+    const id = newThreadId();
+    navigate({ to: "/$threadId", params: { threadId: id } });
+  };
+
+  const handleDelete = (id: string) => {
+    deleteThread(id);
+    notifyThreadsChanged();
+    if (currentPath === `/${id}`) navigate({ to: "/" });
+  };
+
+  return (
+    <aside className="flex h-screen w-72 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
+      <div className="flex items-center gap-3 px-5 py-5 border-b border-sidebar-border">
+        <img src={logo} alt="" width={36} height={36} className="rounded-md bg-white p-1" />
+        <div className="leading-tight">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-sidebar-foreground/60">Virgin Australia</p>
+          <p className="text-sm font-semibold">Disruption Assistant</p>
+        </div>
+      </div>
+
+      <button
+        onClick={handleNew}
+        className="mx-3 mt-3 flex items-center justify-center gap-2 rounded-lg bg-sidebar-primary px-3 py-2.5 text-sm font-medium text-sidebar-primary-foreground transition-colors hover:opacity-90"
+      >
+        <Plus className="h-4 w-4" /> New disruption case
+      </button>
+
+      <div className="mt-5 px-5 text-[11px] uppercase tracking-[0.16em] text-sidebar-foreground/50">
+        Active cases
+      </div>
+      <nav className="mt-2 flex-1 overflow-y-auto px-2 pb-4">
+        {threads.length === 0 && (
+          <p className="px-3 py-6 text-xs text-sidebar-foreground/50">
+            No cases yet. Start a new disruption case to begin.
+          </p>
+        )}
+        <ul className="space-y-0.5">
+          {threads.map((t) => {
+            const active = currentPath === `/${t.id}`;
+            return (
+              <li key={t.id} className="group relative">
+                <Link
+                  to="/$threadId"
+                  params={{ threadId: t.id }}
+                  className={cn(
+                    "block rounded-md px-3 py-2 pr-9 text-sm transition-colors",
+                    active
+                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                      : "hover:bg-sidebar-accent/60 text-sidebar-foreground/90",
+                  )}
+                >
+                  <div className="truncate font-medium">{t.title}</div>
+                  <div className="mt-0.5 truncate text-[11px] text-sidebar-foreground/50">
+                    {new Date(t.updatedAt).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" })}
+                  </div>
+                </Link>
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    handleDelete(t.id);
+                  }}
+                  aria-label="Delete case"
+                  className="absolute right-2 top-2.5 rounded p-1 text-sidebar-foreground/40 opacity-0 transition hover:bg-sidebar-border hover:text-sidebar-foreground group-hover:opacity-100"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <div className="mx-3 mb-3 flex items-start gap-2 rounded-md border border-sidebar-border bg-sidebar-accent/40 px-3 py-2.5 text-[11px] text-sidebar-foreground/70">
+        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+        <span>Demo environment. Passenger data and flights are simulated.</span>
+      </div>
+    </aside>
+  );
+}
