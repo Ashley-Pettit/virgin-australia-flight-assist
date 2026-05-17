@@ -37,38 +37,37 @@ import {
 
 export const Route = createFileRoute("/$threadId")({
   component: ThreadPage,
+  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s.q === "string" ? s.q : undefined }),
 });
 
 const QUICK_STARTS = [
   {
     icon: Plane,
-    title: "VA838 SYD→MEL cancelled",
-    prompt:
-      "VA838 Sydney to Melbourne (06:00 departure) has been cancelled due to an unscheduled engineering hold. Guest Sarah Chen (PNR ABC123, Velocity Gold) is travelling with an infant and needs to be in Melbourne for a 1pm meeting.",
+    title: "My flight was cancelled",
+    prompt: "My Virgin Australia flight has just been cancelled. My booking reference is ABC123. Can you help me find the next available flight?",
   },
   {
     icon: BedDouble,
-    title: "Overnight delay PER→MEL",
-    prompt:
-      "VA512 Perth to Melbourne red-eye is delayed until tomorrow morning due to a crew duty issue. James O'Connor (PNR XYZ789, Velocity Platinum) is at Perth Airport and needs a hotel plus the earliest rebooking.",
+    title: "I'm stuck overnight",
+    prompt: "I've been told there's nothing else tonight and I need somewhere to stay. My booking reference is XYZ789.",
   },
   {
     icon: MessageSquare,
-    title: "Brisbane storms — bulk recovery",
-    prompt:
-      "Severe storms in Brisbane have cancelled the BNE→SYD afternoon bank. Help me rebook Priya Patel (PNR QRS456, Velocity Silver, wheelchair assistance) and draft a reassuring message.",
+    title: "I might miss my connection",
+    prompt: "My inbound flight is running late and I'm worried I'll miss my connecting flight. My booking reference is QRS456. What are my options?",
   },
 ];
 
 const TOOL_META: Record<string, { icon: typeof Plane; label: string }> = {
-  "tool-lookupPassenger": { icon: UserSearch, label: "Looking up passenger" },
-  "tool-findRebookingOptions": { icon: Plane, label: "Searching rebooking options" },
-  "tool-issueHotelVoucher": { icon: BedDouble, label: "Issuing hotel voucher" },
-  "tool-composePassengerMessage": { icon: MessageSquare, label: "Drafting passenger message" },
+  "tool-lookupPassenger": { icon: UserSearch, label: "Looking up your booking" },
+  "tool-findRebookingOptions": { icon: Plane, label: "Finding alternative flights" },
+  "tool-issueHotelVoucher": { icon: BedDouble, label: "Arranging accommodation" },
+  "tool-composePassengerMessage": { icon: MessageSquare, label: "Confirming the plan" },
 };
 
 function ThreadPage() {
   const { threadId } = Route.useParams();
+  const { q } = Route.useSearch();
   const [initial, setInitial] = useState<UIMessage[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
@@ -78,11 +77,11 @@ function ThreadPage() {
     setHydrated(true);
   }, [threadId]);
 
-  if (!hydrated) return <div className="flex h-full items-center justify-center text-sm text-muted-foreground">Loading case…</div>;
-  return <ChatSurface key={threadId} threadId={threadId} initialMessages={initial} />;
+  if (!hydrated) return <div className="flex h-full items-center justify-center text-sm text-muted-foreground">Loading…</div>;
+  return <ChatSurface key={threadId} threadId={threadId} initialMessages={initial} seed={q} />;
 }
 
-function ChatSurface({ threadId, initialMessages }: { threadId: string; initialMessages: UIMessage[] }) {
+function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; initialMessages: UIMessage[]; seed?: string }) {
   const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat" }), []);
   const { messages, sendMessage, status, error } = useChat({
     id: threadId,
@@ -108,6 +107,16 @@ function ChatSurface({ threadId, initialMessages }: { threadId: string; initialM
     textareaRef.current?.focus();
   }, [threadId, status]);
 
+  // Auto-send a seeded prompt (from landing CTA) once per thread
+  const seededRef = useRef(false);
+  useEffect(() => {
+    if (seededRef.current) return;
+    if (seed && initialMessages.length === 0) {
+      seededRef.current = true;
+      sendMessage({ text: seed });
+    }
+  }, [seed, initialMessages.length, sendMessage]);
+
   const isLoading = status === "submitted" || status === "streaming";
   const isEmpty = messages.length === 0;
 
@@ -125,12 +134,12 @@ function ChatSurface({ threadId, initialMessages }: { threadId: string; initialM
     <div className="flex h-full flex-col">
       <header className="flex items-center justify-between border-b border-border bg-card/40 px-6 py-3 backdrop-blur">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Case</p>
-          <p className="text-sm font-medium text-foreground">{threadId}</p>
+          <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Conversation</p>
+          <p className="text-sm font-medium text-foreground">We're here to help</p>
         </div>
         <div className="flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground">
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          Guest Recovery · Velocity-aware
+          Guest support · 24/7
         </div>
       </header>
 
@@ -139,8 +148,8 @@ function ChatSurface({ threadId, initialMessages }: { threadId: string; initialM
           {isEmpty ? (
             <ConversationEmptyState
               icon={<Sparkles className="h-8 w-8 text-primary" />}
-              title="What disruption are we resolving?"
-              description="Describe the flight, the passenger (or PNR), and I'll handle rebooking, accommodation, and comms."
+              title="Tell us what's happened"
+              description="Share your flight number or booking reference and what's gone wrong. We'll handle the rest."
             >
               <div className="mt-6 grid w-full gap-2 sm:grid-cols-3">
                 {QUICK_STARTS.map((q) => (
@@ -163,13 +172,13 @@ function ChatSurface({ threadId, initialMessages }: { threadId: string; initialM
               ))}
               {status === "submitted" && (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Shimmer>Thinking through the disruption…</Shimmer>
+                  <Shimmer>Looking into this for you…</Shimmer>
                 </div>
               )}
               {error && (
                 <div className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
                   <AlertTriangle className="mt-0.5 h-4 w-4" />
-                  <span>{error.message || "Something went wrong contacting the assistant."}</span>
+                  <span>{error.message || "Something went wrong. Please try again."}</span>
                 </div>
               )}
             </div>
@@ -183,7 +192,7 @@ function ChatSurface({ threadId, initialMessages }: { threadId: string; initialM
           <PromptInput onSubmit={handleSubmit}>
             <PromptInputTextarea
               ref={textareaRef}
-              placeholder="Describe the disruption, paste a PNR, or ask for next steps…"
+              placeholder="Tell us what's happened, or paste your booking reference…"
               autoFocus
             />
             <PromptInputFooter className="justify-end">
@@ -191,7 +200,7 @@ function ChatSurface({ threadId, initialMessages }: { threadId: string; initialM
             </PromptInputFooter>
           </PromptInput>
           <p className="mt-2 px-1 text-[11px] text-muted-foreground">
-            The assistant proactively rebooks, issues vouchers and drafts comms. Always review before sending.
+            Demo prototype. In a real situation, a Virgin Australia team member will confirm the final arrangements.
           </p>
         </div>
       </div>
