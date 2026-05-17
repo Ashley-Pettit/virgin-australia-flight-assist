@@ -172,13 +172,13 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
               ))}
               {status === "submitted" && (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Shimmer>Thinking through the disruption…</Shimmer>
+                  <Shimmer>Looking into this for you…</Shimmer>
                 </div>
               )}
               {error && (
                 <div className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
                   <AlertTriangle className="mt-0.5 h-4 w-4" />
-                  <span>{error.message || "Something went wrong contacting the assistant."}</span>
+                  <span>{error.message || "Something went wrong. Please try again."}</span>
                 </div>
               )}
             </div>
@@ -192,7 +192,7 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
           <PromptInput onSubmit={handleSubmit}>
             <PromptInputTextarea
               ref={textareaRef}
-              placeholder="Describe the disruption, paste a PNR, or ask for next steps…"
+              placeholder="Tell us what's happened, or paste your booking reference…"
               autoFocus
             />
             <PromptInputFooter className="justify-end">
@@ -200,7 +200,7 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
             </PromptInputFooter>
           </PromptInput>
           <p className="mt-2 px-1 text-[11px] text-muted-foreground">
-            The assistant proactively rebooks, issues vouchers and drafts comms. Always review before sending.
+            Demo prototype. In a real situation, a Virgin Australia team member will confirm the final arrangements.
           </p>
         </div>
       </div>
