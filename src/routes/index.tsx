@@ -148,7 +148,7 @@ function MarketingLanding() {
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: UserIcon, title: "Conversational front door", body: "Guests describe what's happened in plain English — no forms, no IVR." },
+              { icon: MessageCircle, title: "Conversational front door", body: "Guests describe what's happened in plain English — no forms, no IVR." },
               { icon: Bot, title: "Agent + tools", body: "The model orchestrates booking lookup, rebooking, accommodation and messaging tools." },
               { icon: ShieldCheck, title: "Always on tone", body: "Tone, policy and escalation rules are baked into the system prompt, not left to chance." },
               { icon: Clock, title: "Minutes, not hours", body: "End-to-end recovery in a single conversation, while staff focus on the cases that need a human." },
