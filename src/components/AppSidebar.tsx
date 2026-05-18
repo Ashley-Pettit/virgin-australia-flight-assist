@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Plus, Trash2, AlertTriangle, XCircle, Clock, BedDouble, GitBranch, BookOpen, Luggage, MessageCircle } from "lucide-react";
+import { Plus, Trash2, AlertTriangle, XCircle, Clock, BedDouble, GitBranch, BookOpen, Luggage, MessageCircle, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { loadThreads, deleteThread, newThreadId, THREADS_EVENT, notifyThreadsChanged, deriveTopic, deriveSummary, type Thread, type ThreadTopic } from "@/lib/threads";
 import { BrandMark } from "@/components/BrandMark";
