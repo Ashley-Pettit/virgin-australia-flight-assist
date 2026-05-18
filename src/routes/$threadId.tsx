@@ -10,6 +10,7 @@ import {
   UserSearch,
   AlertTriangle,
   Sparkles,
+  ArrowLeft,
 } from "lucide-react";
 import {
   Conversation,
