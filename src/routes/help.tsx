@@ -47,7 +47,7 @@ function Landing() {
           style={{ clipPath: "polygon(18% 0, 100% 0, 100% 100%, 0 100%)" }}
         />
 
-        <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-8 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
+        <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
           <div>
             <div className="mb-10 flex items-center gap-3">
               <BrandMark size="md" />
@@ -56,7 +56,7 @@ function Landing() {
               </span>
             </div>
 
-            <h1 className="font-display text-[2.75rem] font-semibold leading-[1.05] tracking-tight text-[var(--va-ink)] sm:text-6xl">
+            <h1 className="font-display text-[2.25rem] font-semibold leading-[1.05] tracking-tight text-[var(--va-ink)] sm:text-6xl">
               <span className="inline-block bg-[var(--va-ink)] px-3 py-1 text-[var(--va-peach)]">
                 Disrupted?
               </span>
