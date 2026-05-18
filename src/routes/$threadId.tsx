@@ -162,6 +162,13 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
               title="Tell us what's happened"
               description="Share your flight number or booking reference and what's gone wrong. We'll handle the rest."
             >
+              <div className="mt-4 w-full rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 text-left text-sm leading-relaxed text-foreground">
+                <p className="font-semibold text-primary">This isn't a normal chatbot.</p>
+                <p className="mt-1 text-muted-foreground">
+                  I'll help resolve your issue appropriately and can, in some
+                  circumstances, organise new flights and hotel bookings on the spot.
+                </p>
+              </div>
               <div className="mt-6 grid w-full gap-2 sm:grid-cols-3">
                 {QUICK_STARTS.map((q) => (
                   <button
