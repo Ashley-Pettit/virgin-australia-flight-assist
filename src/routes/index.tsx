@@ -112,7 +112,7 @@ function MarketingLanding() {
       </section>
 
       {/* The problem */}
-      <section className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-8 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-8 sm:py-20">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-red)]">
           The problem
         </p>
@@ -131,7 +131,7 @@ function MarketingLanding() {
 
       {/* The solution */}
       <section className="border-y border-border bg-card/50">
-        <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-8 sm:py-20">
+        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-8 sm:py-20">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-red)]">
             The solution
           </p>
@@ -166,7 +166,7 @@ function MarketingLanding() {
       </section>
 
       {/* How it works */}
-      <section id="how-it-works" className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-8 sm:py-20">
+      <section id="how-it-works" className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-8 sm:py-20">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-red)]">
           How it works
         </p>
@@ -190,7 +190,7 @@ function MarketingLanding() {
       </section>
 
       {/* Final CTA */}
-      <section className="mx-auto w-full max-w-3xl px-4 py-12 text-center sm:px-8 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-4 py-12 text-center sm:px-8 sm:py-20">
         <h2 className="font-display text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
           Want to see it in action?
         </h2>
