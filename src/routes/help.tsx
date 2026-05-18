@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router"
 import { ArrowRight, Plane, BedDouble, Clock, MessageCircle, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { newThreadId } from "@/lib/threads";
-import { BrandMark } from "@/components/BrandMark";
+import virginLogo from "@/assets/virgin-australia-logo.png";
 
 export const Route = createFileRoute("/help")({
   component: Landing,
