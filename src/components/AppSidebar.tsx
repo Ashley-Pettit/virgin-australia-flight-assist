@@ -73,22 +73,33 @@ export function AppSidebar() {
         <ul className="space-y-0.5">
           {threads.map((t) => {
             const active = currentPath === `/${t.id}`;
+            const { topic, label } = deriveTopic(t.messages);
+            const meta = TOPIC_META[topic];
+            const Icon = meta.icon;
             return (
               <li key={t.id} className="group relative">
                 <Link
                   to="/$threadId"
                   params={{ threadId: t.id }}
                   className={cn(
-                    "block rounded-md px-3 py-2 pr-9 text-sm transition-colors",
+                    "flex items-start gap-3 rounded-lg px-2.5 py-2.5 pr-9 text-sm transition-colors",
                     active
-                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                      ? "bg-sidebar-accent text-sidebar-accent-foreground ring-1 ring-sidebar-primary/40"
                       : "hover:bg-sidebar-accent/60 text-sidebar-foreground/90",
                   )}
                 >
-                  <div className="truncate font-medium">{t.title}</div>
-                  <div className="mt-0.5 truncate text-[11px] text-sidebar-foreground/50">
-                    {new Date(t.updatedAt).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" })}
-                  </div>
+                  <span className={cn("mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md ring-1", meta.tone)}>
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-semibold leading-tight">{label}</span>
+                    <span className="mt-0.5 block truncate text-[11px] text-sidebar-foreground/55">
+                      {deriveSummary(t.messages)}
+                    </span>
+                    <span className="mt-1 block text-[10px] uppercase tracking-wider text-sidebar-foreground/40">
+                      {new Date(t.updatedAt).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" })}
+                    </span>
+                  </span>
                 </Link>
                 <button
                   onClick={(e) => {
