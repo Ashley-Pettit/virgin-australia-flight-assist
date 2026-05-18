@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -104,13 +105,15 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isLanding = pathname === "/";
 
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex h-screen w-full flex-col overflow-hidden bg-background">
         <DemoBanner />
         <div className="flex flex-1 overflow-hidden">
-          <AppSidebar />
+          {!isLanding && <AppSidebar />}
           <main className="flex-1 overflow-hidden">
             <Outlet />
           </main>
