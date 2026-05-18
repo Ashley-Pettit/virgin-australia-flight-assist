@@ -183,7 +183,7 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
               ))}
               {status === "submitted" && (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Shimmer>Looking into this for you…</Shimmer>
+                  <Shimmer>Our AI tool is analysing your situation…</Shimmer>
                 </div>
               )}
               {error && (
