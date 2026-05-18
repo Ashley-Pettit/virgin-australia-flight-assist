@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router"
 import { ArrowRight, Plane, BedDouble, Clock, MessageCircle, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { newThreadId } from "@/lib/threads";
-import { BrandMark } from "@/components/BrandMark";
+import virginLogo from "@/assets/virgin-australia-logo.png";
 
 export const Route = createFileRoute("/help")({
   component: Landing,
@@ -50,7 +50,7 @@ function Landing() {
         <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
           <div>
             <div className="mb-10 flex items-center gap-3">
-              <BrandMark size="md" />
+              <img src={virginLogo} alt="Virgin Australia" className="h-9 w-auto" />
               <span className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-[var(--va-ink)]/15 bg-card/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--va-ink)]/70 backdrop-blur">
                 Guest Recovery
               </span>
