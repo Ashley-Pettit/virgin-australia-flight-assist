@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -10,6 +10,7 @@ import {
   UserSearch,
   AlertTriangle,
   Sparkles,
+  ArrowLeft,
 } from "lucide-react";
 import {
   Conversation,
@@ -133,9 +134,18 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
   return (
     <div className="flex h-full flex-col">
       <header className="flex items-center justify-between border-b border-border bg-card/40 px-6 py-3 backdrop-blur">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Conversation</p>
-          <p className="text-sm font-medium text-foreground">We're here to help</p>
+        <div className="flex items-center gap-4">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground/80 transition hover:bg-accent hover:text-foreground"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Home
+          </Link>
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Conversation</p>
+            <p className="text-sm font-medium text-foreground">We're here to help</p>
+          </div>
         </div>
         <div className="flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground">
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
