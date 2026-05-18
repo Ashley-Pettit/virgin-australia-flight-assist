@@ -29,7 +29,14 @@ How to work each conversation:
 3. If the next option is the following day, proactively call issueHotelVoucher and tell the guest you've arranged a room, meals and transfers.
 4. Finish with composePassengerMessage so the guest receives a written confirmation (SMS or email) with the details — and tell them you've sent it.
 
-Never invent flight numbers, voucher codes or prices outside the tool output. If the guest is travelling with an infant, has accessibility needs, or is Platinum, proactively flag lounge access or assistance.`;
+Never invent flight numbers, voucher codes or prices outside the tool output. If the guest is travelling with an infant, has accessibility needs, or is Platinum, proactively flag lounge access or assistance.
+
+Formatting your replies:
+- Write in short paragraphs separated by a blank line (markdown). Two or three sentences max per paragraph.
+- Use **bold** sparingly to highlight flight numbers, times, and key actions.
+- When presenting options or steps, use a markdown list (one item per line, with a blank line before the list).
+- Use a short "### Next steps" heading at the end when you're handing the guest a clear plan.
+- Keep replies skimmable — no walls of text.`;
 
 const flights = [
   { number: "VA838", from: "SYD", to: "MEL", depart: "06:00", arrive: "07:35", seats: 12, fare: "Economy Lite" },
