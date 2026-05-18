@@ -146,7 +146,7 @@ function Landing() {
       </section>
 
       {/* Trust strip — Virgin-style uppercase markers */}
-      <div className="grid grid-cols-2 gap-px border-y border-border bg-border text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-ink)]/70 sm:grid-cols-4">
+      <div className="hidden sm:grid grid-cols-2 gap-px border-y border-border bg-border text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-ink)]/70 sm:grid-cols-4">
         {[
           "Velocity-aware",
           "EU261-equivalent guidance",

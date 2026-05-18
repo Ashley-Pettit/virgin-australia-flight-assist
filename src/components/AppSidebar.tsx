@@ -54,7 +54,7 @@ export function AppSidebar() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Open menu"
-        className="fixed left-3 top-3 z-30 inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-card text-foreground shadow-sm md:hidden"
+        className="fixed left-3 top-3 z-[999] inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-card text-foreground shadow-sm md:hidden"
       >
         <Menu className="h-5 w-5" />
       </button>
