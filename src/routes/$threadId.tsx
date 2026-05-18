@@ -155,7 +155,7 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
       </header>
 
       <Conversation className="flex-1">
-        <ConversationContent className="mx-auto max-w-3xl px-6 py-8">
+        <ConversationContent className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
           {isEmpty ? (
             <ConversationEmptyState
               icon={<Sparkles className="h-8 w-8 text-primary" />}
@@ -198,7 +198,7 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
         <ConversationScrollButton />
       </Conversation>
 
-      <div className="border-t border-border bg-card/40 px-6 py-4 backdrop-blur">
+      <div className="border-t border-border bg-card/40 px-4 py-3 sm:px-6 sm:py-4 backdrop-blur">
         <div className="mx-auto max-w-3xl">
           <PromptInput onSubmit={handleSubmit}>
             <PromptInputTextarea
