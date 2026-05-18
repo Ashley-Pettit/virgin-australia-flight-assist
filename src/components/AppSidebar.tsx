@@ -159,6 +159,7 @@ export function AppSidebar() {
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-sidebar-primary" />
         <span><span className="font-semibold">Demo environment.</span> Passenger data and flights are simulated.</span>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }
