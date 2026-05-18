@@ -58,16 +58,28 @@ function Landing() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
-                onClick={() => start()}
-                className="group inline-flex items-center justify-center gap-2 rounded-sm bg-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--va-red)_60%,transparent)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_color-mix(in_oklab,var(--va-red)_70%,transparent)]"
+                onClick={() => start("affected")}
+                disabled={loadingKey !== null}
+                className="group inline-flex items-center justify-center gap-2 rounded-sm bg-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--va-red)_60%,transparent)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_color-mix(in_oklab,var(--va-red)_70%,transparent)] disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0"
               >
-                I've been affected
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                {loadingKey === "affected" ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Connecting you…
+                  </>
+                ) : (
+                  <>
+                    I've been affected
+                    <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                  </>
+                )}
               </button>
               <button
-                onClick={() => start("Can you walk me through Virgin Australia's cancellation policy and what I'm entitled to if my flight is cancelled?")}
-                className="inline-flex items-center justify-center rounded-sm border border-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-[var(--va-red)] transition hover:bg-[var(--va-red)]/5"
+                onClick={() => start("cancellation", "Can you walk me through Virgin Australia's cancellation policy and what I'm entitled to if my flight is cancelled?")}
+                disabled={loadingKey !== null}
+                className="inline-flex items-center justify-center gap-2 rounded-sm border border-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-[var(--va-red)] transition hover:bg-[var(--va-red)]/5 disabled:cursor-wait disabled:opacity-70"
               >
+                {loadingKey === "cancellation" && <Loader2 className="h-4 w-4 animate-spin" />}
                 Cancellation Policy
               </button>
             </div>
