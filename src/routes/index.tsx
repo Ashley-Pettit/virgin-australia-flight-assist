@@ -52,7 +52,7 @@ function MarketingLanding() {
         <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-12 sm:px-8 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:py-24">
           <div className="flex flex-col">
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--va-ink)]/15 bg-card/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-ink)]/70">
-              <Sparkles className="h-3.5 w-3.5" /> Interview Prototype
+              <Sparkles className="h-3.5 w-3.5" /> Prototype
             </span>
             <h1 className="mt-5 font-display text-[2rem] font-semibold leading-[1.1] tracking-tight text-[var(--va-ink)] sm:mt-6 sm:text-5xl lg:text-6xl">
               An AI concierge for the worst day of a guest's trip.
