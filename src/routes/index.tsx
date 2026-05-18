@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Plane, BedDouble, MessageSquare, ShieldCheck, Clock, Sparkles } from "lucide-react";
+import { ArrowRight, Plane, BedDouble, ShieldCheck, Clock, Sparkles } from "lucide-react";
 import { newThreadId } from "@/lib/threads";
 import { BrandMark } from "@/components/BrandMark";
 
@@ -21,7 +21,6 @@ function Landing() {
 
   return (
     <div className="relative flex h-full flex-col overflow-y-auto">
-      {/* Brand gradient backdrop */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(1200px_600px_at_80%_-10%,_color-mix(in_oklab,var(--primary)_28%,transparent),_transparent_60%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(900px_500px_at_-10%_110%,_color-mix(in_oklab,var(--sidebar)_30%,transparent),_transparent_60%)]" />
@@ -56,7 +55,7 @@ function Landing() {
             <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <button
                 onClick={() => start()}
-                className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:shadow-primary/40 hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:shadow-primary/40"
               >
                 I've been affected
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
@@ -79,7 +78,7 @@ function Landing() {
               <button
                 key={c.title}
                 onClick={() => start(c.prompt)}
-                className="group relative overflow-hidden rounded-2xl border border-border bg-card/80 p-5 text-left backdrop-blur transition hover:border-primary/40 hover:bg-card hover:-translate-y-0.5 hover:shadow-md"
+                className="group relative overflow-hidden rounded-2xl border border-border bg-card/80 p-5 text-left backdrop-blur transition hover:-translate-y-0.5 hover:border-primary/40 hover:bg-card hover:shadow-md"
               >
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <c.icon className="h-4 w-4" />
@@ -108,4 +107,3 @@ function Landing() {
     </div>
   );
 }
-
