@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Clock,
   Bot,
+  MessageCircle,
 } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 
