@@ -61,10 +61,10 @@ function Landing() {
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </button>
               <button
-                onClick={() => start("My flight is on time but I'd like to understand my options if it changes.")}
+                onClick={() => start("Can you walk me through Virgin Australia's cancellation policy and what I'm entitled to if my flight is cancelled?")}
                 className="inline-flex items-center justify-center rounded-sm border border-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-[var(--va-red)] transition hover:bg-[var(--va-red)]/5"
               >
-                Just exploring
+                Cancellation Policy
               </button>
             </div>
 
