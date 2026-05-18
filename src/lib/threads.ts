@@ -52,14 +52,49 @@ export function newThreadId(): string {
   return `case_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
 }
 
-export function deriveTitle(messages: UIMessage[]): string {
+export type ThreadTopic =
+  | "cancellation"
+  | "delay"
+  | "overnight"
+  | "connection"
+  | "policy"
+  | "baggage"
+  | "general";
+
+const TOPIC_RULES: Array<{ topic: ThreadTopic; label: string; patterns: RegExp[] }> = [
+  { topic: "cancellation", label: "Flight cancelled", patterns: [/cancel/i] },
+  { topic: "overnight", label: "Overnight stay", patterns: [/overnight|hotel|stuck|somewhere to stay|stranded/i] },
+  { topic: "connection", label: "Missed connection", patterns: [/connect|connection|miss(ing|ed)?\s+(my\s+)?(connection|flight)/i] },
+  { topic: "delay", label: "Flight delayed", patterns: [/delay|late|running late|pushed back/i] },
+  { topic: "policy", label: "Policy & entitlements", patterns: [/policy|entitle|refund|compensat|rights|eu\s?261/i] },
+  { topic: "baggage", label: "Baggage issue", patterns: [/bag|baggage|luggage|suitcase/i] },
+];
+
+function classify(text: string): { topic: ThreadTopic; label: string } {
+  for (const r of TOPIC_RULES) {
+    if (r.patterns.some((p) => p.test(text))) return { topic: r.topic, label: r.label };
+  }
+  return { topic: "general", label: "General help" };
+}
+
+export function deriveTopic(messages: UIMessage[]): { topic: ThreadTopic; label: string } {
   const first = messages.find((m) => m.role === "user");
-  if (!first) return "New disruption case";
+  const text = first?.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ").trim() ?? "";
+  return classify(text);
+}
+
+export function deriveTitle(messages: UIMessage[]): string {
+  return deriveTopic(messages).label;
+}
+
+export function deriveSummary(messages: UIMessage[]): string {
+  const first = messages.find((m) => m.role === "user");
+  if (!first) return "Tap to continue this case";
   const text = first.parts
     .map((p) => (p.type === "text" ? p.text : ""))
     .join(" ")
     .trim();
-  return text.length > 48 ? `${text.slice(0, 48)}…` : text || "New disruption case";
+  return text.length > 60 ? `${text.slice(0, 60)}…` : text;
 }
 
 export const THREADS_EVENT = "va-threads-changed";
