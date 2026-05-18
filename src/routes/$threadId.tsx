@@ -210,9 +210,6 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
               <PromptInputSubmit status={status} disabled={isLoading} />
             </PromptInputFooter>
           </PromptInput>
-          <p className="mt-2 px-1 text-[11px] text-muted-foreground">
-            Demo prototype. In a real situation, a Virgin Australia team member will confirm the final arrangements.
-          </p>
         </div>
       </div>
     </div>
@@ -235,9 +232,11 @@ function RenderMessage({ message }: { message: UIMessage }) {
     <div className="space-y-3">
       {message.parts.map((part, i) => {
         if (part.type === "text") {
+          const cleaned = normalizeAssistantText(part.text);
+          if (!cleaned.trim()) return null;
           return (
             <div key={i} className="prose prose-sm max-w-none text-foreground prose-headings:text-foreground prose-strong:text-foreground prose-p:my-4 prose-p:leading-relaxed prose-ul:my-4 prose-ol:my-4 prose-li:my-1.5 prose-headings:mt-6 prose-headings:mb-3 [&_br]:block [&_br]:content-[''] [&_br]:my-2">
-              <ReactMarkdown remarkPlugins={[remarkBreaks]}>{part.text}</ReactMarkdown>
+              <ReactMarkdown remarkPlugins={[remarkBreaks]}>{cleaned}</ReactMarkdown>
             </div>
           );
         }
@@ -248,6 +247,24 @@ function RenderMessage({ message }: { message: UIMessage }) {
       })}
     </div>
   );
+}
+
+// Clean up assistant text so it never shows raw tool-arg JSON and always has
+// paragraph breaks, even if the model returns a wall of text.
+function normalizeAssistantText(raw: string): string {
+  let text = raw;
+  // Strip ```json ... ``` fenced blocks
+  text = text.replace(/```(?:json|JSON)?\s*\{[\s\S]*?\}\s*```/g, "");
+  // Strip bare JSON-looking objects on their own (e.g. {"from":"SYD","to":"MEL"})
+  text = text.replace(/\{\s*"[^{}]{1,200}"\s*:[^{}]{1,400}\}/g, "");
+  // Collapse 3+ newlines to 2
+  text = text.replace(/\n{3,}/g, "\n\n");
+  // If the model gave us no blank lines at all, insert paragraph breaks
+  // after sentence-ending punctuation followed by a space + capital letter.
+  if (!/\n\s*\n/.test(text) && text.length > 220) {
+    text = text.replace(/([.!?])\s+(?=[A-Z"'(])/g, "$1\n\n");
+  }
+  return text.trim();
 }
 
 function RenderTool({ part }: { part: ToolUIPart }) {
