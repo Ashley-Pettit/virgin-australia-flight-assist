@@ -10,7 +10,21 @@ export const Route = createFileRoute("/")({
 
 function Landing() {
   const navigate = useNavigate();
+  const router = useRouter();
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
+
+  // Preload the chat route chunk + warm the AI endpoint on idle so the first
+  // interaction feels instant.
+  useEffect(() => {
+    const warm = () => {
+      router.preloadRoute({ to: "/$threadId", params: { threadId: "warmup" } }).catch(() => {});
+      // Best-effort connection warm-up to the chat endpoint
+      fetch("/api/chat", { method: "HEAD" }).catch(() => {});
+    };
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
+    if (idle) idle(warm);
+    else setTimeout(warm, 200);
+  }, [router]);
 
   const start = (key: string, seed?: string) => {
     if (loadingKey) return;
