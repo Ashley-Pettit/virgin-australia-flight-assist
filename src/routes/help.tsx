@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { newThreadId } from "@/lib/threads";
 import { BrandMark } from "@/components/BrandMark";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/help")({
   component: Landing,
 });
 
