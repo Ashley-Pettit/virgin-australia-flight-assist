@@ -84,10 +84,6 @@ function Landing() {
               </button>
             </div>
 
-            <div className="mt-8 flex items-center gap-2 text-xs text-[var(--va-ink)]/60">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Private to this browser · No login required
-            </div>
           </div>
 
           {/* Right column — Virgin-style stacked info card */}
