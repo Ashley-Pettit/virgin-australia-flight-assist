@@ -146,10 +146,6 @@ export function AppSidebar() {
         </ul>
       </nav>
 
-      <div className="mx-3 mb-3 flex items-start gap-2.5 rounded-md border border-sidebar-border bg-sidebar-accent px-3 py-3 text-xs leading-snug text-sidebar-foreground">
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-sidebar-primary" />
-        <span><span className="font-semibold">Demo environment.</span> Passenger data and flights are simulated.</span>
-      </div>
       </aside>
     </>
   );
