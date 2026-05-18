@@ -65,7 +65,7 @@ export const Route = createFileRoute("/api/chat")({
         if (!key) return new Response("Missing LOVABLE_API_KEY", { status: 500 });
 
         const gateway = createLovableAiGatewayProvider(key);
-        const model = gateway("google/gemini-3-flash-preview");
+        const model = gateway("google/gemini-2.5-flash-lite");
 
         const tools = {
           lookupPassenger: tool({
@@ -138,7 +138,7 @@ export const Route = createFileRoute("/api/chat")({
           model,
           system: SYSTEM_PROMPT,
           tools,
-          stopWhen: stepCountIs(50),
+          stopWhen: stepCountIs(8),
           messages: await convertToModelMessages(messages as UIMessage[]),
         });
 
