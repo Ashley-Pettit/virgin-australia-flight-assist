@@ -56,13 +56,24 @@ function MarketingLanding() {
           className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-card lg:block"
           style={{ clipPath: "polygon(18% 0, 100% 0, 100% 100%, 0 100%)" }}
         />
-        <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-8 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
+        <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-8 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-20">
           <div className="flex flex-col justify-center">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--va-ink)]/15 bg-card/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-ink)]/70">
+              <Sparkles className="h-3.5 w-3.5" /> Interview Prototype
+            </span>
+            <h1 className="mt-6 font-display text-[2.5rem] font-semibold leading-[1.05] tracking-tight text-[var(--va-ink)] sm:text-5xl">
+              An AI concierge for the worst day of a guest's trip.
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--va-ink)]/75 sm:text-lg">
+              A working prototype I've built to show how Virgin Australia could
+              use an LLM-powered assistant to handle flight disruption end-to-end
+              — without putting guests in a queue.
+            </p>
             <Link
               to="/help"
-              className="group inline-flex w-fit items-center justify-center gap-2 rounded-sm bg-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--va-red)_60%,transparent)] transition hover:-translate-y-0.5"
+              className="group mt-8 inline-flex w-fit items-center justify-center gap-2 rounded-sm bg-[var(--va-red)] px-8 py-4 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--va-red)_60%,transparent)] transition hover:-translate-y-0.5"
             >
-              Get started
+              Let's see it
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
             </Link>
           </div>
@@ -79,11 +90,11 @@ function MarketingLanding() {
               </div>
               <div className="space-y-3 p-5 text-sm">
                 <div className="ml-auto w-fit max-w-[85%] rounded-md bg-[var(--va-peach)] px-3 py-2 text-[var(--va-ink)]">
-                  My VA842 to Melbourne was just cancelled. Booking ABC123.
+                  My VA842 to Melbourne was just cancelled.
                 </div>
                 <div className="w-fit max-w-[90%] rounded-md bg-muted px-3 py-2 text-foreground">
-                  Really sorry, Sarah. I've found two options out tonight —
-                  the <strong>8:15pm VA856</strong> (4 seats) or
+                  Really sorry — looks like a lightning strike near SYD.
+                  I've found <strong>8:15pm VA856</strong> (4 seats) or
                   <strong> 11:30pm VA868</strong>. Which suits you?
                 </div>
                 <div className="ml-auto w-fit max-w-[85%] rounded-md bg-[var(--va-peach)] px-3 py-2 text-[var(--va-ink)]">
@@ -99,79 +110,104 @@ function MarketingLanding() {
         </div>
       </section>
 
-      {/* Features */}
-      <section id="how-it-works" className="mx-auto w-full max-w-6xl px-8 py-20">
-        <div className="max-w-2xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-red)]">
-            What it does
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            One chat. Every disruption sorted.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            Built for the worst day of your trip. Tell the assistant what's
-            happened and it handles the rest — without you ever standing in a
-            queue or refreshing the app.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { icon: Plane, title: "Instant rebooking", body: "See the next 2–3 Virgin Australia services with seats and fares, and pick one in a tap." },
-            { icon: BedDouble, title: "Hotel & meals", body: "If you're stuck overnight on us, a voucher with transfers and meals is arranged automatically." },
-            { icon: Clock, title: "Connection rescue", body: "Worried about a missed connection? We'll check timings and protect you onto the next flight." },
-            { icon: MessageSquare, title: "Written confirmation", body: "Every plan ends with an SMS or email so you've got the details to hand at the airport." },
-          ].map((f) => (
-            <div key={f.title} className="rounded-lg border border-border bg-card p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[var(--va-peach)] text-[var(--va-red)]">
-                <f.icon className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 font-display text-base font-semibold text-foreground">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
-            </div>
-          ))}
-        </div>
+      {/* The problem */}
+      <section className="mx-auto w-full max-w-4xl px-8 py-20">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-red)]">
+          The problem
+        </p>
+        <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          Disruption is the moment guests judge an airline.
+        </h2>
+        <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+          When a flight is cancelled or delayed, the existing experience funnels
+          guests into long queues, hold music and self-service flows that weren't
+          designed for the emotional weight of "I'm not going to make it home
+          tonight." Most of the work — looking up the booking, finding the next
+          service, organising a hotel, sending a confirmation — is repetitive
+          and well-suited to automation.
+        </p>
       </section>
 
-      {/* How it works steps */}
+      {/* The solution */}
       <section className="bg-card/50 border-y border-border">
-        <div className="mx-auto w-full max-w-6xl px-8 py-20">
-          <div className="grid gap-10 lg:grid-cols-3">
+        <div className="mx-auto w-full max-w-5xl px-8 py-20">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-red)]">
+            The solution
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            A single chat that does the work for the guest.
+          </h2>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">
+            An LLM agent fronts the experience and a set of typed tools do the
+            real work — looking up the passenger, finding alternative flights,
+            issuing hotel vouchers, and composing the confirmation message. The
+            guest never sees the plumbing; they just see a calm, Australian
+            voice that takes ownership and resolves the situation.
+          </p>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { step: "01", title: "Tell us what happened", body: "Share your booking reference or flight number and what's gone wrong, in plain English." },
-              { step: "02", title: "We work the options", body: "The assistant looks up your booking, finds alternative flights, and arranges accommodation if needed." },
-              { step: "03", title: "You get back on your way", body: "Confirm the plan you like and we send a written copy. No queues, no hold music." },
-            ].map((s) => (
-              <div key={s.step}>
-                <div className="font-display text-5xl font-semibold text-[var(--va-red)]">{s.step}</div>
-                <h3 className="mt-3 font-display text-xl font-semibold text-foreground">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+              { icon: UserIcon, title: "Conversational front door", body: "Guests describe what's happened in plain English — no forms, no IVR." },
+              { icon: Bot, title: "Agent + tools", body: "The model orchestrates booking lookup, rebooking, accommodation and messaging tools." },
+              { icon: ShieldCheck, title: "Always on tone", body: "Tone, policy and escalation rules are baked into the system prompt, not left to chance." },
+              { icon: Clock, title: "Minutes, not hours", body: "End-to-end recovery in a single conversation, while staff focus on the cases that need a human." },
+            ].map((f) => (
+              <div key={f.title} className="rounded-lg border border-border bg-card p-6">
+                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[var(--va-peach)] text-[var(--va-red)]">
+                  <f.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 font-display text-base font-semibold text-foreground">{f.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* How it works */}
+      <section id="how-it-works" className="mx-auto w-full max-w-5xl px-8 py-20">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-red)]">
+          How it works
+        </p>
+        <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          One flight number in. A sorted guest out.
+        </h2>
+
+        <div className="mt-12 grid gap-10 lg:grid-cols-3">
+          {[
+            { step: "01", title: "Guest shares a flight number", body: "The only thing the assistant asks for. Nothing more, nothing less." },
+            { step: "02", title: "Agent diagnoses & rebooks", body: "It names a specific cause, apologises, calls the rebooking tool and presents 2–3 clear options." },
+            { step: "03", title: "Plan confirmed in writing", body: "Hotel and meals are arranged if needed, and a written confirmation is sent — no follow-up call required." },
+          ].map((s) => (
+            <div key={s.step}>
+              <div className="font-display text-5xl font-semibold text-[var(--va-red)]">{s.step}</div>
+              <h3 className="mt-3 font-display text-xl font-semibold text-foreground">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Final CTA */}
       <section className="mx-auto w-full max-w-6xl px-8 py-20 text-center">
         <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-          Ready when you are.
+          Want to see it in action?
         </h2>
         <p className="mx-auto mt-4 max-w-lg text-base text-muted-foreground">
-          Try the assistant with a sample disruption — no sign-in, no setup.
-          You'll be in a live chat in seconds.
+          Jump into the live prototype and try a disruption — any flight number
+          will do.
         </p>
         <Link
           to="/help"
           className="mt-8 inline-flex items-center justify-center gap-2 rounded-sm bg-[var(--va-red)] px-8 py-4 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--va-red)_60%,transparent)] transition hover:-translate-y-0.5"
         >
-          Get started
+          Let's see it
           <ArrowRight className="h-4 w-4" />
         </Link>
       </section>
 
       <footer className="border-t border-border bg-card/40 py-6 text-center text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-        Demo prototype · Not affiliated with Virgin Australia
+        Interview prototype · Not affiliated with Virgin Australia
       </footer>
     </div>
   );
