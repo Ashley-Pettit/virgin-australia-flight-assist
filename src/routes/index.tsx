@@ -128,6 +128,46 @@ function Landing() {
           </div>
         ))}
       </div>
+
+      {/* Demo explainer — for interview context */}
+      <section className="mx-auto w-full max-w-3xl px-8 py-16 text-center">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-red)]">
+          What is this?
+        </p>
+        <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-[var(--va-ink)] sm:text-3xl">
+          An AI-powered guest recovery demo
+        </h2>
+        <p className="mt-4 text-base leading-relaxed text-[var(--va-ink)]/70">
+          This is a concept I built for a job interview. It shows how a large language model
+          can be wrapped in a branded, user-friendly interface to help airline passengers
+          self-serve when their travel is disrupted.
+        </p>
+        <div className="mt-8 grid gap-6 text-left sm:grid-cols-3">
+          {[
+            {
+              title: "Conversational AI",
+              body: "Natural-language chat that understands cancellation, delay and rebooking scenarios and responds with actionable next steps.",
+            },
+            {
+              title: "Virgin Australia branding",
+              body: "Real logo, colour palette and typography to show how the experience can feel native to the airline rather than a generic bot.",
+            },
+            {
+              title: "Fast, focused flow",
+              body: "No account required. The assistant gathers what it needs, offers relevant options and keeps the passenger moving.",
+            },
+          ].map((item) => (
+            <div key={item.title} className="rounded-sm bg-card p-5 ring-1 ring-[var(--va-ink)]/5">
+              <h3 className="font-display text-sm font-semibold text-[var(--va-ink)]">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--va-ink)]/60">
+                {item.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
