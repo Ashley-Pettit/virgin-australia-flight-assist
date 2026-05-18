@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Plane, BedDouble, ShieldCheck, Clock, MessageCircle } from "lucide-react";
+import { ArrowRight, Plane, BedDouble, ShieldCheck, Clock, MessageCircle, Loader2 } from "lucide-react";
+import { useState } from "react";
 import { newThreadId } from "@/lib/threads";
 import { BrandMark } from "@/components/BrandMark";
 
@@ -9,8 +10,11 @@ export const Route = createFileRoute("/")({
 
 function Landing() {
   const navigate = useNavigate();
+  const [loadingKey, setLoadingKey] = useState<string | null>(null);
 
-  const start = (seed?: string) => {
+  const start = (key: string, seed?: string) => {
+    if (loadingKey) return;
+    setLoadingKey(key);
     const id = newThreadId();
     navigate({
       to: "/$threadId",
@@ -54,16 +58,28 @@ function Landing() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
-                onClick={() => start()}
-                className="group inline-flex items-center justify-center gap-2 rounded-sm bg-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--va-red)_60%,transparent)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_color-mix(in_oklab,var(--va-red)_70%,transparent)]"
+                onClick={() => start("affected")}
+                disabled={loadingKey !== null}
+                className="group inline-flex items-center justify-center gap-2 rounded-sm bg-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--va-red)_60%,transparent)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_color-mix(in_oklab,var(--va-red)_70%,transparent)] disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0"
               >
-                I've been affected
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                {loadingKey === "affected" ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Connecting you…
+                  </>
+                ) : (
+                  <>
+                    I've been affected
+                    <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                  </>
+                )}
               </button>
               <button
-                onClick={() => start("Can you walk me through Virgin Australia's cancellation policy and what I'm entitled to if my flight is cancelled?")}
-                className="inline-flex items-center justify-center rounded-sm border border-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-[var(--va-red)] transition hover:bg-[var(--va-red)]/5"
+                onClick={() => start("cancellation", "Can you walk me through Virgin Australia's cancellation policy and what I'm entitled to if my flight is cancelled?")}
+                disabled={loadingKey !== null}
+                className="inline-flex items-center justify-center gap-2 rounded-sm border border-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-[var(--va-red)] transition hover:bg-[var(--va-red)]/5 disabled:cursor-wait disabled:opacity-70"
               >
+                {loadingKey === "cancellation" && <Loader2 className="h-4 w-4 animate-spin" />}
                 Cancellation Policy
               </button>
             </div>
@@ -93,21 +109,25 @@ function Landing() {
                     { icon: BedDouble, title: "I'm stuck overnight", prompt: "I've been told my flight is delayed until tomorrow. I need somewhere to stay tonight." },
                     { icon: Clock, title: "Running late to a connection", prompt: "My inbound flight is delayed and I'm worried about missing my connection. What are my options?" },
                     { icon: MessageCircle, title: "Something else", prompt: "I've been affected by a disruption and need help working out what to do." },
-                  ].map((c) => (
-                    <button
-                      key={c.title}
-                      onClick={() => start(c.prompt)}
-                      className="group flex w-full items-center gap-4 rounded-sm border border-transparent px-3 py-3 text-left transition hover:border-[var(--va-ink)]/10 hover:bg-[var(--va-peach)]"
-                    >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[var(--va-peach)] text-[var(--va-red)] group-hover:bg-card">
-                        <c.icon className="h-4 w-4" />
-                      </div>
-                      <span className="flex-1 font-display text-sm font-semibold text-[var(--va-ink)]">
-                        {c.title}
-                      </span>
-                      <ArrowRight className="h-4 w-4 -translate-x-1 text-[var(--va-ink)]/30 opacity-0 transition group-hover:translate-x-0 group-hover:text-[var(--va-red)] group-hover:opacity-100" />
-                    </button>
-                  ))}
+                  ].map((c) => {
+                    const active = loadingKey === c.title;
+                    return (
+                      <button
+                        key={c.title}
+                        onClick={() => start(c.title, c.prompt)}
+                        disabled={loadingKey !== null}
+                        className="group flex w-full items-center gap-4 rounded-sm border border-transparent px-3 py-3 text-left transition hover:border-[var(--va-ink)]/10 hover:bg-[var(--va-peach)] disabled:cursor-wait disabled:opacity-60 disabled:hover:bg-transparent"
+                      >
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[var(--va-peach)] text-[var(--va-red)] group-hover:bg-card">
+                          {active ? <Loader2 className="h-4 w-4 animate-spin" /> : <c.icon className="h-4 w-4" />}
+                        </div>
+                        <span className="flex-1 font-display text-sm font-semibold text-[var(--va-ink)]">
+                          {active ? "Starting your conversation…" : c.title}
+                        </span>
+                        <ArrowRight className="h-4 w-4 -translate-x-1 text-[var(--va-ink)]/30 opacity-0 transition group-hover:translate-x-0 group-hover:text-[var(--va-red)] group-hover:opacity-100" />
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
