@@ -162,13 +162,6 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
               title="Tell us what's happened"
               description="Share your flight number or booking reference and what's gone wrong. We'll handle the rest."
             >
-              <div className="mt-4 w-full rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 text-left text-sm leading-relaxed text-foreground">
-                <p className="font-semibold text-primary">This isn't a normal chatbot.</p>
-                <p className="mt-1 text-muted-foreground">
-                  I'll help resolve your issue appropriately and can, in some
-                  circumstances, organise new flights and hotel bookings on the spot.
-                </p>
-              </div>
               <div className="mt-6 grid w-full gap-2 sm:grid-cols-3">
                 {QUICK_STARTS.map((q) => (
                   <button
@@ -185,6 +178,22 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
             </ConversationEmptyState>
           ) : (
             <div className="space-y-6">
+              <div className="relative overflow-hidden rounded-xl border border-emerald-400/40 bg-gradient-to-br from-emerald-50 via-teal-50 to-sky-50 px-4 py-3 text-left shadow-sm">
+                <div className="flex items-start gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-white shadow-sm">
+                    <Sparkles className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-emerald-900">
+                      This isn't a normal chatbot ✨
+                    </p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-emerald-900/75">
+                      I'll resolve your issue end-to-end and can, in some circumstances,
+                      organise new flights and hotel bookings on the spot.
+                    </p>
+                  </div>
+                </div>
+              </div>
               {messages.map((message) => (
                 <RenderMessage key={message.id} message={message} />
               ))}
