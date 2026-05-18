@@ -1,28 +1,18 @@
+import logoUrl from "@/assets/virgin-australia-logo.png";
+
 type Props = {
   size?: "sm" | "md" | "lg";
   invert?: boolean;
+  className?: string;
 };
 
-export function BrandMark({ size = "md", invert = false }: Props) {
-  const scale = size === "lg" ? "text-4xl" : size === "sm" ? "text-xl" : "text-2xl";
-  const sub = size === "lg" ? "text-xs" : "text-[10px]";
+export function BrandMark({ size = "md", invert = false, className = "" }: Props) {
+  const h = size === "lg" ? "h-12" : size === "sm" ? "h-6" : "h-9";
   return (
-    <div className="flex flex-col items-start leading-none">
-      <span
-        className={`font-signature ${scale} -mb-0.5 ${
-          invert ? "text-white" : "text-primary"
-        }`}
-        style={{ fontWeight: 700, letterSpacing: "-0.02em" }}
-      >
-        virgin
-      </span>
-      <span
-        className={`${sub} font-semibold uppercase tracking-[0.32em] ${
-          invert ? "text-white/80" : "text-foreground/70"
-        }`}
-      >
-        australia
-      </span>
-    </div>
+    <img
+      src={logoUrl}
+      alt="Virgin Australia"
+      className={`${h} w-auto object-contain ${invert ? "brightness-0 invert" : ""} ${className}`}
+    />
   );
 }
