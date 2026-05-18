@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Plane, BedDouble, ShieldCheck, Clock, MessageCircle } from "lucide-react";
+import { ArrowRight, Plane, BedDouble, ShieldCheck, Clock, MessageCircle, Loader2 } from "lucide-react";
+import { useState } from "react";
 import { newThreadId } from "@/lib/threads";
 import { BrandMark } from "@/components/BrandMark";
 
@@ -9,8 +10,11 @@ export const Route = createFileRoute("/")({
 
 function Landing() {
   const navigate = useNavigate();
+  const [loadingKey, setLoadingKey] = useState<string | null>(null);
 
-  const start = (seed?: string) => {
+  const start = (key: string, seed?: string) => {
+    if (loadingKey) return;
+    setLoadingKey(key);
     const id = newThreadId();
     navigate({
       to: "/$threadId",
