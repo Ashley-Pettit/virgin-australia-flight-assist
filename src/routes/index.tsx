@@ -33,7 +33,7 @@ function MarketingLanding() {
     <div className="relative flex h-full flex-col overflow-y-auto bg-background">
       {/* Top nav */}
       <header className="sticky top-0 z-20 border-b border-border/60 bg-card/80 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-8 py-4">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 sm:px-8 py-4">
           <BrandMark size="md" />
           <div className="flex items-center gap-3">
             <span className="hidden text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:inline">
@@ -62,7 +62,7 @@ function MarketingLanding() {
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--va-ink)]/15 bg-card/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-ink)]/70">
               <Sparkles className="h-3.5 w-3.5" /> Interview Prototype
             </span>
-            <h1 className="mt-6 font-display text-[2.5rem] font-semibold leading-[1.05] tracking-tight text-[var(--va-ink)] sm:text-5xl">
+            <h1 className="mt-6 font-display text-[2rem] font-semibold leading-[1.05] sm:text-[2.5rem] tracking-tight text-[var(--va-ink)] sm:text-5xl">
               An AI concierge for the worst day of a guest's trip.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--va-ink)]/75 sm:text-lg">
@@ -112,7 +112,7 @@ function MarketingLanding() {
       </section>
 
       {/* The problem */}
-      <section className="mx-auto w-full max-w-4xl px-8 py-20">
+      <section className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-red)]">
           The problem
         </p>
@@ -131,7 +131,7 @@ function MarketingLanding() {
 
       {/* The solution */}
       <section className="bg-card/50 border-y border-border">
-        <div className="mx-auto w-full max-w-5xl px-8 py-20">
+        <div className="mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-red)]">
             The solution
           </p>
@@ -166,7 +166,7 @@ function MarketingLanding() {
       </section>
 
       {/* How it works */}
-      <section id="how-it-works" className="mx-auto w-full max-w-5xl px-8 py-20">
+      <section id="how-it-works" className="mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-red)]">
           How it works
         </p>
@@ -190,7 +190,7 @@ function MarketingLanding() {
       </section>
 
       {/* Final CTA */}
-      <section className="mx-auto w-full max-w-6xl px-8 py-20 text-center">
+      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20 text-center">
         <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           Want to see it in action?
         </h2>
