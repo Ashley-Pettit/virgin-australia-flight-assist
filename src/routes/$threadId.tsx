@@ -210,9 +210,6 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
               <PromptInputSubmit status={status} disabled={isLoading} />
             </PromptInputFooter>
           </PromptInput>
-          <p className="mt-2 px-1 text-[11px] text-muted-foreground">
-            Demo prototype. In a real situation, a Virgin Australia team member will confirm the final arrangements.
-          </p>
         </div>
       </div>
     </div>
