@@ -137,7 +137,7 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
       <header className="flex items-center justify-between border-b border-border bg-card/40 px-6 py-3 backdrop-blur">
         <div className="flex items-center gap-4">
           <Link
-            to="/"
+            to="/help"
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground/80 transition hover:bg-accent hover:text-foreground"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
