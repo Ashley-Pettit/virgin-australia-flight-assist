@@ -56,43 +56,15 @@ function MarketingLanding() {
           className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-card lg:block"
           style={{ clipPath: "polygon(18% 0, 100% 0, 100% 100%, 0 100%)" }}
         />
-        <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-8 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--va-ink)]/15 bg-card/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-ink)]/70">
-              <Sparkles className="h-3.5 w-3.5" /> AI Guest Recovery
-            </span>
-            <h1 className="mt-6 font-display text-[2.75rem] font-semibold leading-[1.05] tracking-tight text-[var(--va-ink)] sm:text-6xl">
-              When your flight goes sideways,{" "}
-              <span className="inline-block bg-[var(--va-ink)] px-3 py-1 text-[var(--va-peach)]">
-                we sort it
-              </span>{" "}
-              in minutes.
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--va-ink)]/75 sm:text-lg">
-              An AI-powered concierge for Virgin Australia guests caught up in
-              cancellations, delays and missed connections. Skip the queue,
-              tell us what's happened, and get a rebooking, hotel and written
-              confirmation — all in one chat.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link
-                to="/help"
-                className="group inline-flex items-center justify-center gap-2 rounded-sm bg-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--va-red)_60%,transparent)] transition hover:-translate-y-0.5"
-              >
-                Get started
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-              </Link>
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center justify-center rounded-sm border border-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-[var(--va-red)] transition hover:bg-[var(--va-red)]/5"
-              >
-                How it works
-              </a>
-            </div>
-            <div className="mt-8 flex items-center gap-2 text-xs text-[var(--va-ink)]/60">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Demo experience · No login required · Data is simulated
-            </div>
+        <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-8 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
+          <div className="flex flex-col justify-center">
+            <Link
+              to="/help"
+              className="group inline-flex w-fit items-center justify-center gap-2 rounded-sm bg-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--va-red)_60%,transparent)] transition hover:-translate-y-0.5"
+            >
+              Get started
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+            </Link>
           </div>
 
           {/* Mock chat preview */}
