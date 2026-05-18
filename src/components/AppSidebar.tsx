@@ -1,9 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Plus, Trash2, AlertTriangle } from "lucide-react";
+import { Plus, Trash2, AlertTriangle, XCircle, Clock, BedDouble, GitBranch, BookOpen, Luggage, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { loadThreads, deleteThread, newThreadId, THREADS_EVENT, notifyThreadsChanged, type Thread } from "@/lib/threads";
+import { loadThreads, deleteThread, newThreadId, THREADS_EVENT, notifyThreadsChanged, deriveTopic, deriveSummary, type Thread, type ThreadTopic } from "@/lib/threads";
 import { BrandMark } from "@/components/BrandMark";
+
+const TOPIC_META: Record<ThreadTopic, { icon: typeof XCircle; tone: string }> = {
+  cancellation: { icon: XCircle, tone: "bg-red-500/15 text-red-200 ring-red-400/30" },
+  delay: { icon: Clock, tone: "bg-amber-500/15 text-amber-200 ring-amber-400/30" },
+  overnight: { icon: BedDouble, tone: "bg-violet-500/15 text-violet-200 ring-violet-400/30" },
+  connection: { icon: GitBranch, tone: "bg-sky-500/15 text-sky-200 ring-sky-400/30" },
+  policy: { icon: BookOpen, tone: "bg-emerald-500/15 text-emerald-200 ring-emerald-400/30" },
+  baggage: { icon: Luggage, tone: "bg-orange-500/15 text-orange-200 ring-orange-400/30" },
+  general: { icon: MessageCircle, tone: "bg-slate-400/15 text-slate-200 ring-slate-300/30" },
+};
 
 export function AppSidebar() {
   const [threads, setThreads] = useState<Thread[]>([]);
