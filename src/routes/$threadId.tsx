@@ -225,7 +225,7 @@ function RenderMessage({ message }: { message: UIMessage }) {
       {message.parts.map((part, i) => {
         if (part.type === "text") {
           return (
-            <div key={i} className="prose prose-sm max-w-none text-foreground prose-headings:text-foreground prose-strong:text-foreground prose-p:my-2 prose-li:my-0">
+            <div key={i} className="prose prose-sm max-w-none text-foreground prose-headings:text-foreground prose-strong:text-foreground prose-p:my-4 prose-p:leading-relaxed prose-ul:my-4 prose-ol:my-4 prose-li:my-1.5 prose-headings:mt-6 prose-headings:mb-3">
               <ReactMarkdown>{part.text}</ReactMarkdown>
             </div>
           );

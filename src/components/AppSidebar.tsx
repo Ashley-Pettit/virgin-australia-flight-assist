@@ -35,10 +35,13 @@ export function AppSidebar() {
   return (
     <aside className="flex h-screen w-72 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
       <div className="flex items-center justify-between gap-3 px-5 py-5 border-b border-sidebar-border">
-        <BrandMark size="md" />
-        <span className="rounded-full bg-sidebar-primary/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sidebar-primary-foreground/90 ring-1 ring-sidebar-primary/30">
+        <BrandMark size="md" invert />
+        <button
+          onClick={handleNew}
+          className="rounded-full bg-sidebar-primary/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-sidebar-primary-foreground/90 ring-1 ring-sidebar-primary/30 transition hover:bg-sidebar-primary/25"
+        >
           Help
-        </span>
+        </button>
       </div>
 
       <button
