@@ -109,21 +109,25 @@ function Landing() {
                     { icon: BedDouble, title: "I'm stuck overnight", prompt: "I've been told my flight is delayed until tomorrow. I need somewhere to stay tonight." },
                     { icon: Clock, title: "Running late to a connection", prompt: "My inbound flight is delayed and I'm worried about missing my connection. What are my options?" },
                     { icon: MessageCircle, title: "Something else", prompt: "I've been affected by a disruption and need help working out what to do." },
-                  ].map((c) => (
-                    <button
-                      key={c.title}
-                      onClick={() => start(c.prompt)}
-                      className="group flex w-full items-center gap-4 rounded-sm border border-transparent px-3 py-3 text-left transition hover:border-[var(--va-ink)]/10 hover:bg-[var(--va-peach)]"
-                    >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[var(--va-peach)] text-[var(--va-red)] group-hover:bg-card">
-                        <c.icon className="h-4 w-4" />
-                      </div>
-                      <span className="flex-1 font-display text-sm font-semibold text-[var(--va-ink)]">
-                        {c.title}
-                      </span>
-                      <ArrowRight className="h-4 w-4 -translate-x-1 text-[var(--va-ink)]/30 opacity-0 transition group-hover:translate-x-0 group-hover:text-[var(--va-red)] group-hover:opacity-100" />
-                    </button>
-                  ))}
+                  ].map((c) => {
+                    const active = loadingKey === c.title;
+                    return (
+                      <button
+                        key={c.title}
+                        onClick={() => start(c.title, c.prompt)}
+                        disabled={loadingKey !== null}
+                        className="group flex w-full items-center gap-4 rounded-sm border border-transparent px-3 py-3 text-left transition hover:border-[var(--va-ink)]/10 hover:bg-[var(--va-peach)] disabled:cursor-wait disabled:opacity-60 disabled:hover:bg-transparent"
+                      >
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[var(--va-peach)] text-[var(--va-red)] group-hover:bg-card">
+                          {active ? <Loader2 className="h-4 w-4 animate-spin" /> : <c.icon className="h-4 w-4" />}
+                        </div>
+                        <span className="flex-1 font-display text-sm font-semibold text-[var(--va-ink)]">
+                          {active ? "Starting your conversation…" : c.title}
+                        </span>
+                        <ArrowRight className="h-4 w-4 -translate-x-1 text-[var(--va-ink)]/30 opacity-0 transition group-hover:translate-x-0 group-hover:text-[var(--va-red)] group-hover:opacity-100" />
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
