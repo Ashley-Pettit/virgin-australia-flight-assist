@@ -17,6 +17,7 @@ const TOPIC_META: Record<ThreadTopic, { icon: typeof XCircle; tone: string }> = 
 
 export function AppSidebar() {
   const [threads, setThreads] = useState<Thread[]>([]);
+  const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const currentPath = useRouterState({ select: (s) => s.location.pathname });
 
@@ -31,6 +32,11 @@ export function AppSidebar() {
     };
   }, []);
 
+  // Close drawer when navigating
+  useEffect(() => {
+    setOpen(false);
+  }, [currentPath]);
+
   const handleNew = () => {
     const id = newThreadId();
     navigate({ to: "/$threadId", params: { threadId: id } });
@@ -43,7 +49,38 @@ export function AppSidebar() {
   };
 
   return (
-    <aside className="flex h-screen w-72 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
+    <>
+      {/* Mobile open button */}
+      <button
+        onClick={() => setOpen(true)}
+        aria-label="Open menu"
+        className="fixed left-3 top-3 z-30 inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-card text-foreground shadow-sm md:hidden"
+      >
+        <Menu className="h-5 w-5" />
+      </button>
+
+      {/* Backdrop */}
+      {open && (
+        <div
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+        />
+      )}
+
+      <aside
+        className={cn(
+          "fixed inset-y-0 left-0 z-50 flex h-screen w-72 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-transform duration-200 md:static md:translate-x-0",
+          open ? "translate-x-0" : "-translate-x-full md:translate-x-0",
+        )}
+      >
+        {/* Mobile close button */}
+        <button
+          onClick={() => setOpen(false)}
+          aria-label="Close menu"
+          className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent md:hidden"
+        >
+          <X className="h-4 w-4" />
+        </button>
       <div className="flex items-center justify-between gap-3 px-5 py-5 border-b border-sidebar-border">
         <BrandMark size="md" invert />
         <button
