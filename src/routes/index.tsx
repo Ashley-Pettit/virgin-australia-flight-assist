@@ -1,6 +1,6 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import { ArrowRight, Plane, BedDouble, Clock, MessageCircle, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { newThreadId } from "@/lib/threads";
 import { BrandMark } from "@/components/BrandMark";
 
