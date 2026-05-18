@@ -3,7 +3,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Plus, Trash2, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { loadThreads, deleteThread, newThreadId, THREADS_EVENT, notifyThreadsChanged, type Thread } from "@/lib/threads";
-import logo from "@/assets/logo.png";
+import { BrandMark } from "@/components/BrandMark";
 
 export function AppSidebar() {
   const [threads, setThreads] = useState<Thread[]>([]);
@@ -34,12 +34,11 @@ export function AppSidebar() {
 
   return (
     <aside className="flex h-screen w-72 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
-      <div className="flex items-center gap-3 px-5 py-5 border-b border-sidebar-border">
-        <img src={logo} alt="" width={36} height={36} className="rounded-md bg-white p-1" />
-        <div className="leading-tight">
-          <p className="text-[11px] uppercase tracking-[0.22em] font-semibold text-primary">virgin australia</p>
-          <p className="text-sm font-semibold">Here to help</p>
-        </div>
+      <div className="flex items-center justify-between gap-3 px-5 py-5 border-b border-sidebar-border">
+        <BrandMark size="md" invert />
+        <span className="rounded-full bg-sidebar-primary/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sidebar-primary-foreground/90 ring-1 ring-sidebar-primary/30">
+          Help
+        </span>
       </div>
 
       <button
