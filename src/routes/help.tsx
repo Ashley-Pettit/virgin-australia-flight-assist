@@ -38,7 +38,7 @@ function Landing() {
   };
 
   return (
-    <div className="relative flex h-full flex-col overflow-y-auto bg-background">
+    <div className="relative block h-full overflow-y-auto overflow-x-hidden bg-background">
       {/* Hero band — Virgin peach surface with angled white reveal */}
       <section className="relative isolate overflow-hidden bg-[var(--va-peach)]">
         <div
