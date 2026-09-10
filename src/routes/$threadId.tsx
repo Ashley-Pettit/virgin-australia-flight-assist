@@ -136,25 +136,27 @@ function ChatSurface({ threadId, initialMessages, seed }: { threadId: string; in
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex items-center justify-between gap-3 border-b border-border bg-card/40 px-4 pl-16 py-3 backdrop-blur md:px-6 md:pl-6">
-        <div className="flex items-center gap-4">
+      <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-card/40 px-4 py-3 backdrop-blur md:px-6">
+        <div className="flex min-w-0 items-center gap-3 md:gap-4">
           <Link
             to="/help"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground/80 transition hover:bg-accent hover:text-foreground"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground/80 transition hover:bg-accent hover:text-foreground"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Home
           </Link>
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Conversation</p>
-            <p className="text-sm font-medium text-foreground">We're here to help</p>
+          <div className="min-w-0">
+            <p className="hidden text-[11px] uppercase tracking-[0.16em] text-muted-foreground sm:block">Conversation</p>
+            <p className="truncate text-sm font-medium text-foreground">We're here to help</p>
           </div>
         </div>
-        <div className="flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          Guest support · 24/7
+        <div className="flex shrink-0 items-center gap-2 rounded-full border border-border bg-background px-2.5 py-1 text-[11px] text-muted-foreground sm:px-3 sm:text-xs">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+          <span className="hidden sm:inline">Guest support · 24/7</span>
+          <span className="sm:hidden">24/7</span>
         </div>
       </header>
+
 
       <Conversation className="flex-1">
         <ConversationContent className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
