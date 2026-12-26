@@ -70,7 +70,7 @@
 
 :root {
   --radius: 0.5rem;
-  /* Virgin Australia 2024: peach surface, aubergine ink, signature red */
+  /* peach surface, aubergine ink, burnt orange */
   --background: oklch(0.985 0.006 30);
   --foreground: oklch(0.22 0.13 305);
   --card: oklch(1 0 0);
@@ -99,7 +99,7 @@
   --chart-3: oklch(0.6 0.118 184.704);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  /* Deep Virgin purple sidebar */
+  /* deep purple sidebar */
   --sidebar: oklch(0.17 0.13 295);
   --sidebar-foreground: oklch(0.97 0.01 295);
   --sidebar-primary: oklch(0.6 0.24 27);

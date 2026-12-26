@@ -48,7 +48,7 @@ const QUICK_STARTS = [
   {
     icon: Plane,
     title: "My flight was cancelled",
-    prompt: "My Virgin Australia flight has just been cancelled. My booking reference is ABC123. Can you help me find the next available flight?",
+    prompt: "My flight has just been cancelled. My booking reference is ABC123. Can you help me find the next available flight?",
   },
   {
     icon: BedDouble,
@@ -363,7 +363,7 @@ function PrettyOutput({ type, output }: { type: string; output: unknown }) {
     return (
       <div className="rounded-md border border-border bg-background p-3 text-xs space-y-0.5">
         <div className="font-semibold text-foreground">{String(data.firstName)} {String(data.lastName)}</div>
-        <div className="text-muted-foreground">Velocity {String(data.velocity)} · {String(data.email)} · {String(data.phone)}</div>
+        <div className="text-muted-foreground">Wattle Club {String(data.velocity)} · {String(data.email)} · {String(data.phone)}</div>
         {data.specialNeeds ? <div className="text-primary">⚑ {String(data.specialNeeds)}</div> : null}
       </div>
     );

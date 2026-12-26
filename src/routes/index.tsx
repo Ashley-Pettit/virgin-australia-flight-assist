@@ -58,7 +58,7 @@ function MarketingLanding() {
               An AI concierge for the worst day of a guest's trip.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--va-ink)]/75 sm:mt-6 sm:text-lg">
-              A working prototype showing how Virgin Australia could use an
+              A working prototype showing how an airline could use an
               LLM-powered assistant to handle flight disruption end-to-end —
               without putting guests in a queue.
             </p>
@@ -91,12 +91,12 @@ function MarketingLanding() {
               </div>
               <div className="space-y-3 p-4 text-sm sm:p-5">
                 <div className="ml-auto w-fit max-w-[85%] rounded-md bg-[var(--va-peach)] px-3 py-2 text-[var(--va-ink)]">
-                  My VA842 to Melbourne was just cancelled.
+                  My WTL842 to Melbourne was just cancelled.
                 </div>
                 <div className="w-fit max-w-[90%] rounded-md bg-muted px-3 py-2 text-foreground">
                   Really sorry — looks like a lightning strike near SYD. I've
-                  found <strong>8:15pm VA856</strong> (4 seats) or{" "}
-                  <strong>11:30pm VA868</strong>. Which suits you?
+                  found <strong>8:15pm WTL856</strong> (4 seats) or{" "}
+                  <strong>11:30pm WTL868</strong>. Which suits you?
                 </div>
                 <div className="ml-auto w-fit max-w-[85%] rounded-md bg-[var(--va-peach)] px-3 py-2 text-[var(--va-ink)]">
                   The 8:15 please.
@@ -208,7 +208,7 @@ function MarketingLanding() {
       </section>
 
       <footer className="border-t border-border bg-card/40 px-4 py-6 text-center text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-        Interview prototype · Not affiliated with Virgin Australia
+        Prototype · Wattlebird Airways is a made-up airline
       </footer>
     </div>
   );

@@ -12,6 +12,7 @@ import { AppSidebar } from "@/components/AppSidebar";
 import { DemoBanner } from "@/components/DemoBanner";
 
 import appCss from "../styles.css?url";
+import { AppStrip, shareLinks, shareMeta } from "../../cloudflare/kit/head";
 
 function NotFoundComponent() {
   return (
@@ -75,16 +76,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Virgin Australia Disruption Assistant" },
+      { title: "Flight Disruption Assistant demo" },
       { name: "description", content: "AI assistant that resolves flight disruptions with rebooking options, hotel vouchers, and guest comms." },
-      { property: "og:title", content: "Virgin Australia Disruption Assistant" },
+      { property: "og:title", content: "Flight Disruption Assistant demo" },
       { property: "og:description", content: "AI assistant that resolves flight disruptions with rebooking options, hotel vouchers, and guest comms." },
       { property: "og:type", content: "website" },
-      { name: "twitter:title", content: "Virgin Australia Disruption Assistant" },
+      { name: "twitter:title", content: "Flight Disruption Assistant demo" },
       { name: "twitter:description", content: "AI assistant that resolves flight disruptions with rebooking options, hotel vouchers, and guest comms." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/50842a8d-c711-41b8-871a-4e20f2a1ae18/id-preview-8a587179--2cd19486-166b-47f4-bb5d-4e665e0881dd.lovable.app-1779071727845.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/50842a8d-c711-41b8-871a-4e20f2a1ae18/id-preview-8a587179--2cd19486-166b-47f4-bb5d-4e665e0881dd.lovable.app-1779071727845.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareMeta,
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -94,6 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
+      ...shareLinks,
     ],
   }),
   shellComponent: RootShell,
@@ -104,12 +107,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-AU">
       <head>
         <HeadContent />
       </head>
       <body>
         {children}
+        <AppStrip />
         <Scripts />
       </body>
     </html>

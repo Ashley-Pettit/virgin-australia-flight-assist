@@ -1,0 +1,8 @@
+{
+  "slug": "flight-disruption-demo",
+  "name": "Wattlebird Airways demo",
+  "title": "Flight disruption assistant (demo)",
+  "description": "A demo of an AI concierge that helps guests when a flight is cancelled or delayed. Wattlebird Airways is a made-up airline.",
+  "theme": "#b8470f",
+  "robots": "noindex"
+}

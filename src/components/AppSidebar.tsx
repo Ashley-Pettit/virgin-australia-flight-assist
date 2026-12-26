@@ -90,7 +90,7 @@ export function AppSidebar() {
       </button>
 
       <div className="mt-5 px-5 text-[11px] uppercase tracking-[0.16em] text-sidebar-foreground/50">
-        Your discussions with Virgin
+        Your conversations
       </div>
       <nav className="mt-2 flex-1 overflow-y-auto px-2 pb-4">
         {threads.length === 0 && (

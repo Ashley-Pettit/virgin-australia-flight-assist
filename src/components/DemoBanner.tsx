@@ -7,7 +7,7 @@ export function DemoBanner() {
   const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
-    setHidden(window.localStorage.getItem(KEY) === "1");
+    setHidden(window.sessionStorage.getItem(KEY) === "1");
   }, []);
 
   if (hidden) return null;
@@ -18,11 +18,11 @@ export function DemoBanner() {
         Demo
       </span>
       <span>
-        This is not an official Virgin Australia website. Demo prototype with simulated passenger and flight data.
+        This is a demo. Wattlebird Airways is a made-up airline, and every flight, booking and voucher here is pretend.
       </span>
       <button
         onClick={() => {
-          window.localStorage.setItem(KEY, "1");
+          window.sessionStorage.setItem(KEY, "1");
           setHidden(true);
         }}
         aria-label="Dismiss banner"

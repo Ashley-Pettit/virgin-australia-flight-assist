@@ -7,7 +7,7 @@ export type Thread = {
   messages: UIMessage[];
 };
 
-const KEY = "va-disruption-threads-v1";
+const KEY = "flight-demo-threads-v1";
 
 function safeRead(): Thread[] {
   if (typeof window === "undefined") return [];

@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router"
 import { ArrowRight, Plane, BedDouble, Clock, MessageCircle, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { newThreadId } from "@/lib/threads";
-import virginLogo from "@/assets/virgin-australia-logo.png";
+import { BrandMark } from "@/components/BrandMark";
 
 export const Route = createFileRoute("/help")({
   component: Landing,
@@ -39,7 +39,7 @@ function Landing() {
 
   return (
     <div className="relative block h-full overflow-y-auto overflow-x-hidden bg-background">
-      {/* Hero band — Virgin peach surface with angled white reveal */}
+      {/* Hero band — peach surface with angled white reveal */}
       <section className="relative isolate overflow-hidden bg-[var(--va-peach)]">
         <div
           aria-hidden
@@ -50,7 +50,7 @@ function Landing() {
         <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
           <div>
             <div className="mb-10 flex items-center gap-3">
-              <img src={virginLogo} alt="Virgin Australia" className="h-9 w-auto" />
+              <BrandMark size="md" />
               <span className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-[var(--va-ink)]/15 bg-card/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--va-ink)]/70 backdrop-blur">
                 Guest Recovery
               </span>
@@ -66,7 +66,7 @@ function Landing() {
 
             <p className="mt-6 max-w-lg text-base leading-relaxed text-[var(--va-ink)]/75 sm:text-lg">
               Skip the queue. Tell us what's happened with your flight and we'll
-              walk through rebooking, hotels and your Velocity entitlements —
+              walk through rebooking, hotels and what you’re entitled to —
               right here, in a couple of minutes.
             </p>
 
@@ -89,7 +89,7 @@ function Landing() {
                 )}
               </button>
               <button
-                onClick={() => start("cancellation", "Can you walk me through Virgin Australia's cancellation policy and what I'm entitled to if my flight is cancelled?")}
+                onClick={() => start("cancellation", "Can you walk me through your cancellation policy and what I'm entitled to if my flight is cancelled?")}
                 disabled={loadingKey !== null}
                 className="inline-flex items-center justify-center gap-2 rounded-sm border border-[var(--va-red)] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-[var(--va-red)] transition hover:bg-[var(--va-red)]/5 disabled:cursor-wait disabled:opacity-70"
               >
@@ -100,7 +100,7 @@ function Landing() {
 
           </div>
 
-          {/* Right column — Virgin-style stacked info card */}
+          {/* Right column — stacked info card */}
           <div className="relative">
             <div className="relative overflow-hidden rounded-md bg-card shadow-[0_30px_60px_-30px_color-mix(in_oklab,var(--va-ink)_45%,transparent)] ring-1 ring-[var(--va-ink)]/5">
               <div className="bg-[var(--va-red)] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white">
@@ -115,7 +115,7 @@ function Landing() {
                 </p>
                 <div className="mt-4 space-y-2">
                   {[
-                    { icon: Plane, title: "My flight was cancelled", prompt: "My Virgin Australia flight has been cancelled. Can you help me find the next available service?" },
+                    { icon: Plane, title: "My flight was cancelled", prompt: "My flight has been cancelled. Can you help me find the next available service?" },
                     { icon: BedDouble, title: "I'm stuck overnight", prompt: "I've been told my flight is delayed until tomorrow. I need somewhere to stay tonight." },
                     { icon: Clock, title: "Running late to a connection", prompt: "My inbound flight is delayed and I'm worried about missing my connection. What are my options?" },
                     { icon: MessageCircle, title: "Something else", prompt: "I've been affected by a disruption and need help working out what to do." },
@@ -145,13 +145,13 @@ function Landing() {
         </div>
       </section>
 
-      {/* Trust strip — Virgin-style uppercase markers */}
+      {/* Trust strip — uppercase markers */}
       <div className="hidden sm:grid grid-cols-2 gap-px border-y border-border bg-border text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--va-ink)]/70 sm:grid-cols-4">
         {[
-          "Velocity-aware",
-          "EU261-equivalent guidance",
+          "Loyalty-aware",
+          "Meals and transfers",
           "ACCC consumer rights",
-          "Boeing 737 · 737-8 fleet",
+          "Written confirmation",
         ].map((label) => (
           <div key={label} className="flex items-center justify-center bg-card px-4 py-5 text-center">
             {label}
