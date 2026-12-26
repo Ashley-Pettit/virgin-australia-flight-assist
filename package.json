@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "build:cloudflare": "vite build --config cloudflare/vite.config.ts",
-    "deploy": "npm run build:cloudflare && wrangler deploy"
+    "deploy": "npm run build:cloudflare && npx wrangler deploy"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.47",

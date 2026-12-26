@@ -83,8 +83,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:title", content: "Flight Disruption Assistant demo" },
       { name: "twitter:description", content: "AI assistant that resolves flight disruptions with rebooking options, hotel vouchers, and guest comms." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/50842a8d-c711-41b8-871a-4e20f2a1ae18/id-preview-8a587179--2cd19486-166b-47f4-bb5d-4e665e0881dd.lovable.app-1779071727845.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/50842a8d-c711-41b8-871a-4e20f2a1ae18/id-preview-8a587179--2cd19486-166b-47f4-bb5d-4e665e0881dd.lovable.app-1779071727845.png" },
       { name: "twitter:card", content: "summary_large_image" },
       ...shareMeta,
     ],
