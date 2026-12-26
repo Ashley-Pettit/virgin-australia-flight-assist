@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
+@plugin "@tailwindcss/typography";
 @source "../src";
 
 
@@ -77,24 +78,24 @@
   --card-foreground: oklch(0.22 0.13 305);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.22 0.13 305);
-  --primary: oklch(0.585 0.245 25);
+  --primary: oklch(0.575 0.175 42);
   --primary-foreground: oklch(0.99 0.005 17);
   --secondary: oklch(0.96 0.018 30);
   --secondary-foreground: oklch(0.22 0.13 305);
   --muted: oklch(0.965 0.012 30);
   --muted-foreground: oklch(0.5 0.05 305);
   --accent: oklch(0.94 0.04 25);
-  --accent-foreground: oklch(0.4 0.22 27);
-  --destructive: oklch(0.585 0.245 25);
+  --accent-foreground: oklch(0.42 0.14 42);
+  --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.99 0.005 17);
   --border: oklch(0.9 0.018 30);
   --input: oklch(0.9 0.018 30);
-  --ring: oklch(0.585 0.245 25);
+  --ring: oklch(0.575 0.175 42);
   /* Brand-specific surfaces */
   --va-peach: oklch(0.96 0.025 30);
   --va-ink: oklch(0.22 0.13 305);
-  --va-red: oklch(0.585 0.245 25);
-  --chart-1: oklch(0.56 0.235 27);
+  --va-red: oklch(0.575 0.175 42);
+  --chart-1: oklch(0.575 0.175 42);
   --chart-2: oklch(0.32 0.18 295);
   --chart-3: oklch(0.6 0.118 184.704);
   --chart-4: oklch(0.828 0.189 84.429);
@@ -102,12 +103,12 @@
   /* deep purple sidebar */
   --sidebar: oklch(0.17 0.13 295);
   --sidebar-foreground: oklch(0.97 0.01 295);
-  --sidebar-primary: oklch(0.6 0.24 27);
+  --sidebar-primary: oklch(0.63 0.18 45);
   --sidebar-primary-foreground: oklch(0.99 0.005 17);
   --sidebar-accent: oklch(0.24 0.14 295);
   --sidebar-accent-foreground: oklch(0.98 0.01 295);
   --sidebar-border: oklch(0.28 0.12 295);
-  --sidebar-ring: oklch(0.6 0.24 27);
+  --sidebar-ring: oklch(0.63 0.18 45);
 }
 
 .dark {

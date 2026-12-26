@@ -156,7 +156,7 @@ export async function chat(req: Request, env: { ASH_AI: Fetcher }): Promise<Resp
   };
 
   const result = streamText({
-    model: ai('quick'),
+    model: ai('careful'), // it needs to use the tools rather than make up flights
     system: SYSTEM_PROMPT,
     tools,
     maxRetries: 1,
