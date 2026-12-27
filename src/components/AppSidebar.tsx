@@ -136,7 +136,7 @@ export function AppSidebar() {
                     handleDelete(t.id);
                   }}
                   aria-label="Delete case"
-                  className="absolute right-2 top-2.5 rounded p-1 text-sidebar-foreground/40 opacity-0 transition hover:bg-sidebar-border hover:text-sidebar-foreground group-hover:opacity-100"
+                  className="absolute right-2 top-2.5 rounded p-1 text-sidebar-foreground/40 opacity-0 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition hover:bg-sidebar-border hover:text-sidebar-foreground group-hover:opacity-100"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
